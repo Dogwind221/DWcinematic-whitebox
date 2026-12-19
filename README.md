@@ -19,6 +19,36 @@
 
 ## 安装
 
+### 一键安装（任选一种）
+
+**Skills CLI**（Codex、Claude Code、Cursor 等，按需选择目标 Agent）
+
+```bash
+npx skills add https://github.com/Dogwind221/DWcinematic-whitebox/tree/main/skills/cinematic-whitebox
+```
+
+**GitHub CLI**（支持 `gh skill` 的版本）
+
+```bash
+gh skill install Dogwind221/DWcinematic-whitebox skills/cinematic-whitebox/SKILL.md --agent codex
+```
+
+**OpenSkills**（默认安装到当前项目的 `.claude/skills/`）
+
+```bash
+npx openskills install Dogwind221/DWcinematic-whitebox
+```
+
+**Skillfish**（在已配置目标 Agent 的项目中运行）
+
+```bash
+npx skillfish add Dogwind221/DWcinematic-whitebox --path skills/cinematic-whitebox --project
+```
+
+安装工具和版本说明：[Skills CLI](https://github.com/vercel-labs/skills) · [GitHub CLI](https://cli.github.com/manual/gh_skill_install) · [OpenSkills](https://github.com/numman-ali/openskills) · [Skillfish](https://github.com/knoxgraeme/skillfish)。
+
+### 手动安装
+
 把仓库克隆到个人技能目录，确保 `cinematic-whitebox/SKILL.md` 位于该目录下。已有同名目录时先备份或合并，不直接覆盖。
 
 Windows PowerShell 示例：
@@ -75,3 +105,7 @@ git clone https://github.com/Dogwind221/DWcinematic-whitebox.git "$env:USERPROFI
 各参考文档标注视频链接、时间段以及观察与工程推导的区别。110 项采用全时段抽样、重点补核及字幕或机器转写研习，具体缺失见各参考。仓库不分发原视频、音频、字幕或抽帧，不代表原作者背书。
 
 技能格式已校验；尚未对各种题材开展系统化端到端渲染测试。源自试作的经验不应当作对所有剧本的质量保证。
+
+## 维护安装目录
+
+仓库根目录是技能的维护源，供 DSH 和手动安装使用。修改技能文件后运行 `python scripts/sync_skill_layout.py` 更新 `skills/cinematic-whitebox/`；运行 `python scripts/sync_skill_layout.py --check` 检查两处内容一致。
