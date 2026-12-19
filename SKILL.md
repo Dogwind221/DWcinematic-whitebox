@@ -52,6 +52,30 @@ description: 读取不同题材剧本，默认以《繁花》摄影为主，并�
 
 剧本涉及故地重访、似曾相识或克制告别时，可读取 [references/last-letter-encounter.md](references/last-letter-encounter.md)：以进入旧地、视线发现、反应停留和环境距离组织段落，不将参考片段擅自解释为回忆或重逢，也不改变《繁花》默认方向。
 
+群像生活场景需要相继介绍人物、对照关系或将镜头交给下一主体时，可读取 [references/kung-fu-ensemble.md](references/kung-fu-ensemble.md)：用共同路线上的不同回应、动作驱动的注意力交接和有时机的群演穿行组织节拍，反转与夸张仅在剧本支持时采用。
+
+剧本出现三方谈判、真假身份、道具流转或群体响应时，读取 [references/let-bullets-fly.md](references/let-bullets-fly.md)：按人物知情范围安排反应与揭示，用站位和人群状态呈现关系变化；四个分 P 的拉片与花絮分开取证，不把隐喻解释当作剧情事实。
+
+涉及陌生场所进入、偷听躲藏、限时行动汇合，或同一环境变化造成不同后果时，读取 [references/parasite-space.md](references/parasite-space.md)：先确定空间权限、角色视线与观众知情，再反推遮挡、通道和机位；气味等不可见刺激转译为反应链，保持《繁花》主摄影方向。
+
+涉及自我排练、身份逐步改变、同地重返的身体对照，或想象与屏幕视角时，读取 [references/joker-subjective-body.md](references/joker-subjective-body.md)：用姿态、步态和停顿组织变化，分清现场、想象与媒介中的形象；镜面与屏幕需有一致的空间和时间关系，保持《繁花》默认方向。
+
+涉及长期搭档的亲疏变化、角色被替代、跨年成长、舞台与观众互动或旧物归还时，读取 [references/farewell-concubine-relations.md](references/farewell-concubine-relations.md)：通过重复空间中的分组变化、反应、时间匹配和物件交接组织关系，不把光色或镜形固定对应人物命运。
+
+涉及欲言又止、离开后流露情绪、画外行动延后揭示、反复尝试或机会落空时，读取 [references/king-of-comedy-reveal.md](references/king-of-comedy-reveal.md)：分别记录真实行动与观众知情，通过可行的画外路径、克制反应、物件信息和日常变化组织节拍，不为模仿喜剧添加无关笑料。
+
+涉及小动作暴露风险、多人限时协作、计划失效、主观记忆或团队关系改变时，读取 [references/bad-genius-tension.md](references/bad-genius-tension.md)：结合《天才枪手》上中下篇，以道具、信息接力、现实/演练/主观时间层和选择动作组织节拍；声音设计与已验证画面分开记录。
+
+涉及以动作试探关系、围绕小物件交锋、等待转为行动、移动环境限制动作、旧物留存或克制告别时，读取 [references/grandmaster-action-memory.md](references/grandmaster-action-memory.md)：结合《一代宗师》上中下篇，把局部动作接回空间关系，追踪物件与环境状态，保留反应、主观时间层和开放问题；不同剪辑版本分别记录，《繁花》仍为默认摄影方向。
+
+110 项长电影拉片研习已完整纳入本技能。按 [references/film-study-routing.md](references/film-study-routing.md) 的剧情需求选参考，来源和覆盖见 [references/film-study-source-index.md](references/film-study-source-index.md)。以当前节拍的信息、动作和关系问题为准，只读匹配条目；分篇的实际覆盖与限制见对应参考，不把电影名当作风格模板。 新剧本确有受限儿童视点、进入陌生社区、在人群中找人、初识关系推进、重访地点或回忆/转述时，可读取 [references/old-beijing-child-viewpoint-place-memory.md](references/old-beijing-child-viewpoint-place-memory.md)。 新剧本若有生计工具、居住/工作混合空间、照料、遮挡、夜间相遇、大空间孤立或重复地点状态变化，可读取 [references/camel-livelihood-care-night-space-and-isolation.md](references/camel-livelihood-care-night-space-and-isolation.md)。 新剧本有群体公开场景、冲突见证、公开转入私人空间、重复家庭空间、劳动分工冲突或物件状态变化时，可读取 [references/camel-ensemble-conflict-ceremony-domestic-space.md](references/camel-ensemble-conflict-ceremony-domestic-space.md)。 新剧本出现亲密互动、公共劳动、夜间力量差、季节跳转、照料或动机光源时，再读 [references/camel-intimate-ensemble-season-and-night-space.md](references/camel-intimate-ensemble-season-and-night-space.md)。
+
+- 离场、告别后的反应与残留空间：[references/departure-reaction-and-residual-space.md](references/departure-reaction-and-residual-space.md)
+
+- 三人谈话的听者切换与空场尾声：[references/three-person-address-and-empty-room-coda.md](references/three-person-address-and-empty-room-coda.md)
+
+- 长途移动与人物关系距离：[references/journey-axis-and-intimate-distance.md](references/journey-axis-and-intimate-distance.md)
+
 ### 按剧本选择导演手法
 
 读取 [references/director-routing.md](references/director-routing.md) 的选用表。默认仍以《繁花》组织人物关系与情绪；当剧本的叙事目标明显更适合其他导演手法时，可主动在该段落采用，并说明理由。用户明确指定全片风格时优先遵守。
@@ -61,7 +85,6 @@ description: 读取不同题材剧本，默认以《繁花》摄影为主，并�
 一个段落以一种摄影逻辑为主，只增加有明确作用的辅助手法。需要全片切换主风格时，在摄影方案中明确；不要每个镜头换一种招牌动作。将“风格落点”扩展为：叙事需求 → 导演/手法 → 选择依据 → 相机/调度实现 → 与前后镜头衔接 → 失败条件。未采用的手法无需逐条解释。
 
 导演风格不能只写进提示词：需在相机位置、镜头轨迹、角色动作、布景尺度或剪辑时间轴中落地。先做代表性片段的中性版本与风格版本对照，依据剧情可读性、情绪和空间判断取舍，避免为了风格牺牲信息。只有实际渲染并播放检查后才报告效果通过。此视频仅提供代表性手法，不代表任何导演的全部风格或不可变规则。
-
 
 设计前读取 [references/story-to-camera.md](references/story-to-camera.md)，按叙事需要选手法。先形成简短摄影方案：观众立场、空间表现、摄影距离、运动密度、光影对比和节奏弧线。选一个有代表性的高要求片段做预览，确认构图、动作和光影方法可行后推广到其余场景；无需为每步额外等待用户批准。
 
@@ -118,8 +141,8 @@ description: 读取不同题材剧本，默认以《繁花》摄影为主，并�
 - 看缩略图确认第一视觉焦点；看全分辨率确认脸、手、关键道具与接触关系。检查人物是否漂浮、穿插、递物是否真的交接、运动中焦点是否丢失。
 - 同一角色跨镜头核对轮廓、发型、服装和道具状态。合成镜头记录占位尺寸、视线和机位，按用户要求输出空景；不能擅自推断真人外貌。
 - 同时播放片段检查节奏、突然加速、焦点跳变和转场；静帧通过不代表视频通过。
-- 每个声明了运镜的镜头核对解算数据：实际位移量、主体放大倍率、首末帧构图偏移。有位移而放大倍率≈1.0 说明注视点跟着机位走了（跟拍），不是推进；有运镜意图而位移 <0.06 m 说明根本没动。数值与画面必须同时成立。
 - 对照剧本覆盖表检查遗漏、提前泄露、人物动机和道具状态。镜头要能说明“为何此时选择此景别、此机位、此运动”；删除没有信息或情绪作用的炫技运动。按摄影方案复核风格一致性，同时保留转折所需的有意变化。
+- 每个声明了运镜的镜头核对解算数据：实际位移量、主体放大倍率、首末帧构图偏移。有位移而放大倍率≈1.0 说明注视点跟着机位走了（跟拍），不是推进；有运镜意图而位移 <0.06 m 说明根本没动。数值与画面必须同时成立。
 - 技术检查记录分辨率、帧率、帧数、时长、完整解码结果及工程可重开情况。数值检查不能代替视觉检查；无法查看图像时注明视觉验收未完成。
 - 保存简短 QA 记录：问题、修改、复检证据、遗留限制。没有实际执行不得写“通过”。
 
@@ -128,3 +151,88 @@ description: 读取不同题材剧本，默认以《繁花》摄影为主，并�
 制作任务按当前项目范围交付可编辑 .blend、英雄机位图及按剧本顺序剪辑的白模预演视频，并附剧本覆盖表、推导资产清单、分镜表与 QA 记录。长剧本按场景分批交付并保留总体进度，不能以短片样例冒充全剧完成。用户要求的较短镜头漫游可另附，不代替剧情预演。最终交付保存在用户指定的项目目录；未指定时使用当前工作区下的独立项目文件夹。已有项目优先保留原版并新增版本；写入遵循实际环境权限。
 
 用户只要求设计、分析或创建技能时，仅完成相应内容，不擅自启动整套建模渲染。
+
+
+当新剧本涉及儿童或受限观察者、雨夜门窗阈限、隐藏空间逐步揭示、照料后的空间转入或重复地点时，读取 [references/old-beijing-limited-view-rain-threshold-hidden-space.md](references/old-beijing-limited-view-rain-threshold-hidden-space.md)。只按实际视点和行动触发；雨不固定象征情绪，遮挡揭示须先建立路线和位置；默认《繁花》，不复制来源影片内容。
+
+
+当新剧本包含道德判断冲突、儿童有限视点、重复声音/物件、跨时地点回访、照料任务或多人告别时，读取 [references/old-beijing-moral-memory-care-and-farewell.md](references/old-beijing-moral-memory-care-and-farewell.md)。用信息差、动作/物件状态、反应顺序和离开路线落实镜头；声音/象征须由剧本建立，不复制来源影片情节。
+
+
+当新剧本有封闭建筑、多方信息差、文件/消息传递、会议/审讯或监视行动时，读取 [references/closed-room-information-geometry-and-document-route.md](references/closed-room-information-geometry-and-document-route.md)。先定入口、路线、席位、视线和文书状态，再安排镜头与反应；低调照明仅由剧本触发，不复制原片叙事内容。
+
+
+若封闭剧情进一步涉及持续监视、房间隔离、私下交往与公开审查并行、笔迹/清单证据或多轮嫌疑变化，读取 [references/closed-room-surveillance-private-task-evidence.md](references/closed-room-surveillance-private-task-evidence.md)，并与封闭空间信息路径参考合用。维护空间方向、可听/可视范围、证据持有人和反应次序；关系与象征需由剧本支持。
+
+
+若剧本在封闭空间内并行推进审问、监视或秘密传递，或有视点限制、嫌疑变化和强迫场面，读取 [references/closed-room-parallel-lines-coercion-signals.md](references/closed-room-parallel-lines-coercion-signals.md)。按时间/空间/视听权限与证据状态组织切换；单一反应不是定罪证据，暴力呈现关注空间控制、人物反应和后果。
+
+
+后续长片研习：当新剧本包含隐蔽信号、并行危机、双人关系转折、事后揭示或时间回返时，读取 [references/closed-room-signal-reveal-time-and-aftermath.md](references/closed-room-signal-reveal-time-and-aftermath.md)。先明确谁能接收信号及其视听条件，再用行动或证据验证；维护载体状态和时空锚点，揭示后安排可见后果。重复图像不自动代表象征，默认《繁花》，不移植原片剧情或专属信号。
+
+
+后续长片研习：共享场所的群体格局发生改变、追逐出现喜剧性停顿、画外声引发行动、房间暂时被误认或旧物触发重逢时，按需读取 [references/kung-fu-crowd-space-and-recognition.md](references/kung-fu-crowd-space-and-recognition.md)。先画路线与空间标记，再安排观众何时看清变化、角色何时反应。
+
+后续长片研习：当剧本反复使用同一公共房间，或涉及集体表演、仪式与事后离场，读取 [references/school-room-public-performance-and-aftermath.md](references/school-room-public-performance-and-aftermath.md)。用固定建筑坐标、家具状态、席位和反应呈现每一次变化。
+
+后续长片研习：多人等待、集体任务和桌边关系变化可读取 [references/ensemble-depth-and-held-reactions.md](references/ensemble-depth-and-held-reactions.md)。用建筑留白、近中远三层和同框反应保持群像可读。
+
+后续长片研习：当剧本涉及门外等待、窗内观察、几人一起布置房间或多桌公共场面，可读取 [references/threshold-waiting-and-shared-room.md](references/threshold-waiting-and-shared-room.md)。用重复空间坐标、遮挡范围和共同动作交代人物关系变化。
+
+后续长片研习：当剧本涉及多人共乘、从狭窄载具转向开阔地，或既有照片在结尾重现，可读取 [references/travel-spacing-and-returning-image.md](references/travel-spacing-and-returning-image.md)。让座位、地标和物件状态承接两段画面。
+
+后续长片研习：剧本若反复经过同一路线、出现相望等待、劳动修复或相同室内跨时段重现，读取 [references/returning-road-craft-and-memory.md](references/returning-road-craft-and-memory.md)。用地标、人物状态和物件痕迹交代差异。
+
+后续长片研习：多视角重看同一事件、先误认后查清或公共场景不同人物取得不同信息时，读取 [references/revisited-event-and-partial-view.md](references/revisited-event-and-partial-view.md)。保留可辨空间坐标与共同事件，用视点变化交代新增信息。
+
+后续长片研习：剧本若涉及会议中的负责人变更、从私下商议转入公开决定，或消息触发重新分工，可读取 [references/authority-change-in-shared-rooms.md](references/authority-change-in-shared-rooms.md)。保留会议室坐标，通过席位、视线与动作交接呈现变化。
+
+后续长片研习：正式问询、第三方入场或公开和私下发言对照时，可读取 [references/interview-frame-and-public-speech.md](references/interview-frame-and-public-speech.md)。用固定框景和人物视线建立沟通边界。
+
+后续长片研习：剧本有分层席位上的公开问答，或发言者引用文件后需要呈现同场反应时，可读取 [references/hearing-seats-and-document-attention.md](references/hearing-seats-and-document-attention.md)。
+
+后续长片研习：剧本依赖人物取得图像资料、不同角色所见不一，或明明同场却无法靠近时，可读取 [references/image-access-and-shared-distance.md](references/image-access-and-shared-distance.md)。
+
+后续长片研习：剧本中的雨雾改变辨认距离、迫使人物共用遮蔽，或使室内外分成不同视区时，可读取 [references/weather-depth-and-shared-shelter.md](references/weather-depth-and-shared-shelter.md)。
+
+后续长片研习：剧本需要同一空间在不同状态重新出现、前景运动改变可见范围，或从群体空间回到个人时，可读取 [references/revisited-anchors-and-moving-occlusion.md](references/revisited-anchors-and-moving-occlusion.md)。
+
+后续长片研习：剧本出现现场讲述进入故事画面，或让观众中的角色进入后台成为参与者时，可读取 [references/story-circle-and-backstage-access.md](references/story-circle-and-backstage-access.md)。
+
+后续长片研习：人物在共同创作中轮流提出、记录、试演或修订，或在公开结果后需要转入私下评价时，可读取 [references/collaborative-work-and-spatial-turns.md](references/collaborative-work-and-spatial-turns.md)。
+
+后续长片研习：剧本写久别重逢、关系中一方先认出另一方，或让迟来的见证改变此前的理解时，可读取 [references/asymmetric-recognition-and-return.md](references/asymmetric-recognition-and-return.md)。
+
+后续长片研习：同一建筑同时承担工作与居住，或楼梯、门与可移动材料决定人物能去哪和看见什么时，可读取 [references/workshop-levels-and-usable-thresholds.md](references/workshop-levels-and-usable-thresholds.md)。
+
+后续长片研习：剧本有公开仪式限制人的路线，或旧出入口因权限变化而有新含义时，可读取 [references/ceremonial-axis-and-changing-access.md](references/ceremonial-axis-and-changing-access.md)。
+
+后续长片研习：成队的人与被载的人同时移动，或路径由开放地面进入较高的遮挡时，可读取 [references/moving-group-and-moving-viewpoint.md](references/moving-group-and-moving-viewpoint.md)。
+
+后续长片研习：剧本需要从各自工作切到共同认可，或某人进入后改变群体的注意方向时，可读取 [references/collective-work-and-attention-turn.md](references/collective-work-and-attention-turn.md)。
+
+后续长片研习：剧本需要展示许多人目睹同一事件、转入集体回应，或在事后留一个可辨认的人物轮廓时，可读取 [references/witness-layers-and-backlit-aftermath.md](references/witness-layers-and-backlit-aftermath.md)。
+
+后续长片研习：私人请求经过读件、托人或付费才进入公共办理环节时，可读取 [references/paperwork-route-and-counter-space.md](references/paperwork-route-and-counter-space.md)。
+
+后续长片研习：剧本要区分一个人如何使用借来的空间，以及另一个人在相似物件旁承担的工作时，可读取 [references/borrowed-space-and-parallel-routines.md](references/borrowed-space-and-parallel-routines.md)。
+
+后续长片研习：人物在集体中被单独叫出，一项决定需要经过多个空间传到家人或同伴时，可读取 [references/public-decision-and-returned-route.md](references/public-decision-and-returned-route.md)。
+
+后续长片研习：剧本把异地重逢与离家的记忆交织，或需要从远行队形收进亲人告别时，可读取 [references/departure-scale-and-domestic-memory.md](references/departure-scale-and-domestic-memory.md)。
+
+后续长片研习：剧本用日常照料和共同劳动表现关系形成，或同一屋子的人与物逐渐换位时，可读取 [references/care-actions-and-shared-room.md](references/care-actions-and-shared-room.md)。
+
+后续长片研习：剧本有跨地点的写信或留言，第三人得到许可阅读，或亲人在告别前重新调整距离时，可读取 [references/letter-between-places-and-farewell-spacing.md](references/letter-between-places-and-farewell-spacing.md)。
+
+后续长片研习：人物的身份自述传到另一个场合遭到追问，或人群在看戏与围观之间转移时，可读取 [references/public-claims-and-local-audiences.md](references/public-claims-and-local-audiences.md)。
+
+后续长片研习：人物回来后同一群人改变态度，或剧本需要并置角色想象中的身份和实际位置时，可读取 [references/returning-speaker-and-subjective-rank.md](references/returning-speaker-and-subjective-rank.md)。
+
+后续长片研习：剧本需要对照人物想象中的地位与公开程序里的实际位置，或呈现人群见证的范围时，可读取 [references/room-hierarchy-and-public-witness-distance.md](references/room-hierarchy-and-public-witness-distance.md)。
+
+后续长片研习：剧本有人学艺、反复试做，或用听声、辨方向及群体反馈呈现能力变化时，可读取 [references/skill-demonstration-and-listener-reactions.md](references/skill-demonstration-and-listener-reactions.md)。
+
+后续长片研习：剧本有人当众把责任传给另一人，或需要证明新负责人已能独立带队时，可读取 [references/witnessed-handoff-and-first-duty.md](references/witnessed-handoff-and-first-duty.md)。
+
+后续长片研习：剧本有两个公共注意中心、协作者突然无法继续，或结尾回到曾共同做过一件事的地点时，可读取 [references/competing-attention-and-place-of-return.md](references/competing-attention-and-place-of-return.md)。
