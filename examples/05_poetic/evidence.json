@@ -1,0 +1,410 @@
+{
+  "L01": {
+    "motion": {
+      "type": "static",
+      "path_m": 0.0,
+      "aim_shift_m": 0.0,
+      "framing": 0.0,
+      "subject_used": [
+        0.0,
+        0.3499999940395355,
+        1.0499999523162842
+      ],
+      "dists": [
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916,
+        6.3916
+      ],
+      "scale": 1.0,
+      "lens_scale": 1.0,
+      "distance_scale": 1.0,
+      "frame_lock": true,
+      "screen_shift_mm": 0.0,
+      "subject_in_frame": true,
+      "approach_monotonic": true,
+      "effective": false,
+      "focus_distance": [],
+      "collisions": {
+        "status": "clear",
+        "hits": [],
+        "method": "swept_padded_aabb",
+        "radius_m": 0.1
+      }
+    },
+    "samples": [
+      {
+        "frame": 1,
+        "image": "stills/L01_0001.png",
+        "people": {
+          "Waiter": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.567,
+                0.684
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.62,
+                0.376
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.511,
+                0.365
+              ],
+              "inside": true
+            },
+            "attention": [
+              0,
+              -3,
+              1.45
+            ],
+            "sit": 0.0,
+            "origin": [
+              0.0,
+              -0.5799999833106995,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 9,
+        "image": "stills/L01_0009.png",
+        "people": {
+          "Waiter": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.542,
+                0.646
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.598,
+                0.372
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.503,
+                0.363
+              ],
+              "inside": true
+            },
+            "attention": [
+              0,
+              -3,
+              1.45
+            ],
+            "sit": 0.3454915028125263,
+            "origin": [
+              0.0,
+              -0.25,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 18,
+        "image": "stills/L01_0018.png",
+        "people": {
+          "Waiter": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.519,
+                0.574
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.581,
+                0.346
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.507,
+                0.339
+              ],
+              "inside": true
+            },
+            "attention": [
+              2,
+              -0.2,
+              1.35
+            ],
+            "sit": 1.0,
+            "origin": [
+              0.0,
+              0.07999999821186066,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      }
+    ]
+  },
+  "L02": {
+    "motion": {
+      "type": "dolly_zoom",
+      "path_m": 0.34,
+      "aim_shift_m": 0.0,
+      "framing": 0.0,
+      "subject_used": [
+        0.3499999940395355,
+        0.25,
+        1.0199999809265137
+      ],
+      "dists": [
+        4.249,
+        4.2461,
+        4.2375,
+        4.2235,
+        4.2046,
+        4.1814,
+        4.1548,
+        4.1255,
+        4.0947,
+        4.0633,
+        4.0325,
+        4.0032,
+        3.9765,
+        3.9534,
+        3.9345,
+        3.9205,
+        3.9119,
+        3.909
+      ],
+      "scale": 1.0,
+      "lens_scale": 0.92,
+      "distance_scale": 1.087,
+      "frame_lock": true,
+      "screen_shift_mm": 0.0,
+      "subject_in_frame": true,
+      "approach_monotonic": true,
+      "effective": true,
+      "focus_distance": [],
+      "collisions": {
+        "status": "clear",
+        "hits": [],
+        "method": "swept_padded_aabb",
+        "radius_m": 0.1
+      }
+    },
+    "samples": [
+      {
+        "frame": 19,
+        "image": "stills/L02_0019.png",
+        "people": {
+          "Waiter": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.411,
+                0.627
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.487,
+                0.277
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.367,
+                0.269
+              ],
+              "inside": true
+            },
+            "attention": [
+              2,
+              -0.2,
+              1.35
+            ],
+            "sit": 1.0,
+            "origin": [
+              0.0,
+              0.07999999821186066,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 27,
+        "image": "stills/L02_0027.png",
+        "people": {
+          "Waiter": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.411,
+                0.624
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.487,
+                0.276
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.366,
+                0.267
+              ],
+              "inside": true
+            },
+            "attention": [
+              2,
+              -0.2,
+              1.35
+            ],
+            "sit": 1.0,
+            "origin": [
+              0.0,
+              0.07999999821186066,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 30,
+        "image": "stills/L02_0030.png",
+        "people": {
+          "Waiter": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.411,
+                0.624
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.487,
+                0.275
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.365,
+                0.266
+              ],
+              "inside": true
+            },
+            "attention": [
+              2,
+              -0.2,
+              1.35
+            ],
+            "sit": 1.0,
+            "origin": [
+              0.0,
+              0.07999999821186066,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 36,
+        "image": "stills/L02_0036.png",
+        "people": {
+          "Waiter": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.411,
+                0.624
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.487,
+                0.274
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.365,
+                0.265
+              ],
+              "inside": true
+            },
+            "attention": [
+              2,
+              -0.2,
+              1.35
+            ],
+            "sit": 1.0,
+            "origin": [
+              0.0,
+              0.07999999821186066,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      }
+    ]
+  }
+}

@@ -36,65 +36,60 @@
 
 例如剧本中的人物听见门外响动：可先固定让反应出现，再摇向门口揭示来者，停住让身份可读。只有突发强度与前后节奏支持时才改为甩镜；不为使用课程术语强加惊吓。
 
-## 用显式字段声明运镜，不要靠坐标差暗示
+## 逐帧运镜接口
 
-把运镜写成两个三维点（`loc_a`→`loc_b`）的坐标差是常见做法，但它只是**位置端点**，不表达意图：0.14 m 的漂移与 0.75 m 的推进在数据上长得一样，读者看不出这是「推进」「横移」还是「没写」。结果是该推的镜头没人推、随机漂移被当成运镜，验收时也无法判断位移是否达到可读量级。
+相机以米为世界单位，角度为度，焦距为毫米。传入镜头字典，包含 start/end 输出帧、loc/aim 各两组三维坐标、lens 初始焦距，以及可选 move。未声明 move 时沿用旧格式端点插值。使用 camera_at 返回 (position, aim, lens)，camera_state_at 另返回 focus_distance。示例为独立工程设计。
 
-因此在分镜里显式声明 `move`，由解算器换算成端点位移（参考实现：`agents/camera_motion.py`）：
+    sub = {
+        "start": 1, "end": 49, "lens": 50,
+        "loc": [[0,-5,1.5], [0,-5,1.5]],
+        "aim": [[0,0,1.5], [0,0,1.5]],
+        "subject": [0,0,1.5],
+        "sensor_size": [36,20.25],
+        "move": {"type":"arc", "angle":45, "pivot":[0,0,1.5]},
+    }
 
-```
-move = {'type': 'dolly', 'distance': 0.35, 'ease': 'inout', 'framing': 'auto'}
-```
+| move.type | 参数与行为 |
+|---|---|
+| static | 固定位置及焦距，aim 可定义首尾朝向 |
+| dolly | distance：沿初始光轴推进（正）或拉远（负）|
+| truck | distance：沿初始画面右轴横移 |
+| pedestal | distance：沿世界 Z 升降 |
+| arc | angle：世界 Z 轴的圆弧角度；pivot 默认初始 aim；位置保持水平半径及高度，以弧长计量路径 |
+| zoom | distance：焦距增量（mm），位置固定 |
+| follow | target_path：按输出帧给定主体世界坐标，维持初始相对位置和注视偏移 |
+| compound | moves：不同 dolly/truck/pedestal/zoom 通道组合，可分别指定 ease |
+| dolly_zoom | distance：机位推进或拉远；subject 或 subject_path 指定实际主体；逐帧根据光轴深度补偿焦距 |
 
-| 字段 | 取值 | 说明 |
-|---|---|---|
-| `type` | `dolly` | 沿光轴推进（正）/ 拉远（负）。**最常用**，对应课程 07:07 推近、09:05 拉远 |
-| | `truck` | 横移，正值向画面右。对应 19:25 |
-| | `pedestal` | 升降，正值升高。对应 22:47 |
-| | `arc` | 围绕注视点环绕，用 `angle`（度）。对应 20:40 |
-| | `zoom` | 只改焦距（不改位姿），`distance` 为焦距增量 mm。对应 10:24 变焦 |
-| | `static` | 显式固定机位，便于校验。对应 01:18 |
-| `distance` | 米（`zoom` 为 mm） | 位移量。**低于 0.06 m 视为没有运镜** |
-| `ease` | `inout`（默认） | 两端缓。情绪压迫用 `in`，突袭用 `out`，机械匀速用 `linear` |
-| `framing` | `'auto'`（默认） | 按初始视线的余弦比例补偿注视点：主体留在原本的画框位置 |
-| | `0.0` | 不补偿：保留初始视差，但机位前移后主体可能被挤出画框、近处前景占满画面 |
-| | `0.5` | 半程补偿 |
-| | `1.0` | 注视点与机位同步平移：构图完全锁定，主体留在原位 |
-| `sync_aim` | `false`（默认） | `true` 时注视点跟随机位，主体不放大，只有视差变化（跟拍） |
+ease 支持 linear、in、out、inout（默认）；follow 采用目标路径自身时间，不二次缓动。framing 适用于直线/复合位置通道，auto 为原有补偿启发式，或 0–1 的注视点平移比例；sync_aim 为 true 等价于 1。主体大小与入框由实际投影判断。固定的真实主体不会因注视点同步移动自动保持大小。
 
-四点容易搞错：
+跟拍、复合运镜及焦点转移示例（分别使用）：
 
-1. **推进 ≠ 把 `loc_b` 写近一点**。推进是沿「机位→注视点」光轴前进，与主体的距离真的变小，画面整体向外扩散；`zoom` 只改焦距，两者的透视和视差不同（课程 12:50 滑动变焦正是让二者反向）。
-2. **`framing` 不改变放大倍率**。机位终点由 `move` 决定，主体到机位的距离因而固定：放大倍率＝起始距离÷终点距离，与 `framing` 无关。`framing` 只决定主体落在画框内的**位置**。所以 `0.0` 与 `1.0` 的放大完全相同，差别是构图还能不能用——0.0 时主体可能已经出框。不要把它当成「调放大」的旋钮。
-3. **放大倍率必须用主体点度量**，不能用注视点。注视点已被 `framing` 补偿前移，用它算距离会把推进误报成几乎没动：0.35 m 推进用注视点算只有 1.04×，用主体算才是 1.20×。参考实现的 `verify_motion(sub, subject=...)` 就是为此提供 `subject` 参数。
-4. **长焦 + 近距前景时，位移必须小**。前景物件到机位的距离远小于主体，同样的机位位移会让前景放大数倍并挤入画面中心。90 mm、前景约 1 m 的镜头，推进量取 0.25–0.45 m 通常已能读出推进而不失衡。
+    {"type":"follow", "target_path":[
+        {"frame":1, "position":[0,0,1.5]},
+        {"frame":25, "position":[2,1,1.5]},
+        {"frame":49, "position":[3,2,1.5]}]}
+    {"type":"compound", "moves":[
+        {"type":"truck", "distance":1.2, "ease":"linear"},
+        {"type":"dolly", "distance":0.5},
+        {"type":"zoom", "distance":10}]}
+    {"type":"dolly_zoom", "distance":1.5, "framing":0}
+    focus = {"keyframes":[{"frame":1,"distance":3},{"frame":49,"distance":7}]}
 
-解算后必须核对三项，并写进分镜元数据以便复查：
+focus 是独立的镜头字段，也支持 {"target":[x,y,z]} 或由 position 组成的关键帧列表。焦点距离沿光轴测量。提供真实运动主体时使用 subject_path（结构同 target_path）。在 Blender 中导入模块并对已有相机调用 bake_camera(camera, sub)，逐帧写位置、旋转、焦距与显式 DOF。相机需使用世界坐标、无父级变换和相互冲突的约束。如要采用项目自有逐帧关键帧接口，可读取 camera_state_at 并使用其所有通道。
 
-- **到位移**：`path_m` 是否达到可读量级（推进一般 ≥0.25 m，近景特写 ≥0.35 m）
-- **主体是否单调靠近**：`approach_monotonic`；放大倍率 `scale` 是否 >1.1
-- **构图是否保持**：`aim_shift_m` 与 `framing` 记录补偿了多少；必要时逐帧看主体是否还在画框内
+## 数值验证
 
-参考实现的 `verify_motion()` 会直接返回 `path_m / aim_shift_m / framing / scale / approach_monotonic / effective`，`dp_build.py` 则把同样的结果写成分镜元数据的 `motion` 字段：
+调用 verify_motion(sub, subject=实际主体点) 自检。始终记录 path_m、scale、lens_scale、distance_scale、screen_shift_mm、subject_in_frame、frame_lock 和 collisions。投影尺度近似为焦距/正向光轴深度；默认以初始 aim 当作主体点，重要镜头应传实际主体位置。例：相机静止 50→100mm 时 scale=2；距主体 5m 沿光轴推进 1m 时 scale=1.25；滑动变焦保持主体尺度时约为 1.0。光轴后方或相机上的点无法计算有效投影。主体点入框仅验证中心点。完整人物轮廓和景深视觉效果需预览。
 
-```
-'motion': {'type': 'dolly', 'path_m': 0.35, 'ease': 'inout', 'framing': 0.8, 'sync_aim': False,
-           'declared': {...}, 'resolved': {'loc_a': [...], 'loc_b': [...], 'lens_zoom': 1.0},
-           'resolved_aim': {'aim_a': [...], 'aim_b': [...], 'framing': 0.8}}
-```
+将本镜头相关静态障碍的世界 AABB 传入 sub：
 
-**判据示例**（L6 庭院茶席 DP02，90 mm，主体距机位 2.09 m，推进 0.35 m）：
+    sub["obstacles"] = [
+        {"id":"wall", "min":[-1,-3,0], "max":[1,-2.9,3]}
+    ]
+    sub["camera_radius"] = 0.1
 
-| 配置 | 位移 | 主体放大 | 结论 |
-|---|---|---|---|
-| 未声明 `move`（原设计的隐式漂移） | 0.145 m | 1.072× | 漂移，读不出运镜 |
-| `framing: 0.0` | 0.35 m | 1.201× | 放大相同，但主体有被前景挤出画框的风险 |
-| **`framing: 'auto'`（折算 0.80）** | **0.35 m** | **1.201×** | 采用：放大不变，构图稳住 |
-| `framing: 1.0` | 0.35 m | 1.201× | 放大同样不变，构图完全锁定（补偿最多） |
-
-注意上表中间三行的**放大完全相同**——这正是第 2 点的意思：想改变放大要改 `distance`，不是改 `framing`。
-
-数据与画面必须同时成立，不能只凭字段存在就宣称运镜成立。
+check_collisions 用扫掠线段及保守半径扩张检查穿过障碍的区间，环绕考虑弧段偏差，复合运动保守细分。返回 clear / collision / not_checked，碰撞列出障碍 ID 和可能发生的帧区间。未提供障碍物清单时为 not_checked。空数组表示确认无静态障碍。该检查基于静态包围盒，复杂网格精确碰撞、移动障碍、视线遮挡、人物完整入框、速度自然度仍需工程验证。滑动变焦、变焦、焦点和跟拍均须检查各自的结果曲线；位移只是其中一项。
 
 ## 需要特别处理的实现
 

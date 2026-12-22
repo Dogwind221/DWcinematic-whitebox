@@ -1,0 +1,462 @@
+{
+  "version": 1,
+  "title": "第三份意见",
+  "script": "三人站在公共大厅。甲把文件递给乙，丙看着交接，甲乙再看向丙，等他的意见。",
+  "fps": 12,
+  "resolution": [
+    640,
+    360
+  ],
+  "actors": [
+    {
+      "id": "A",
+      "position": [
+        -0.78,
+        0,
+        0
+      ],
+      "yaw": 90,
+      "gray": 0.22,
+      "attention": [
+        {
+          "start": 1,
+          "end": 12,
+          "target": "B"
+        },
+        {
+          "start": 13,
+          "end": 36,
+          "target": "C",
+          "from": "B"
+        }
+      ],
+      "hands": {
+        "R": [
+          {
+            "start": 10,
+            "end": 36,
+            "target": [
+              0.0,
+              -0.14828419749506572,
+              1.1765475692342569
+            ],
+            "blend": 8,
+            "release": true
+          }
+        ]
+      },
+      "path": [
+        {
+          "frame": 1,
+          "position": [
+            -0.78,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "position": [
+            -0.5676531593324525,
+            -0.040368821614102386,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "position": [
+        0.78,
+        0,
+        0
+      ],
+      "yaw": -90,
+      "gray": 0.62,
+      "attention": [
+        {
+          "start": 1,
+          "end": 17,
+          "target": "A"
+        },
+        {
+          "start": 18,
+          "end": 36,
+          "target": "C",
+          "from": "A"
+        }
+      ],
+      "hands": {
+        "L": [
+          {
+            "start": 14,
+            "end": 36,
+            "target": [
+              0.0,
+              -0.14828419749506572,
+              1.1765475692342569
+            ],
+            "blend": 8
+          }
+        ]
+      },
+      "path": [
+        {
+          "frame": 1,
+          "position": [
+            0.78,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 18,
+          "position": [
+            0.5676531593324525,
+            -0.040368821614102386,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "position": [
+        0,
+        1.15,
+        0
+      ],
+      "yaw": 180,
+      "gray": 0.38,
+      "attention": [
+        {
+          "start": 1,
+          "end": 16,
+          "target": "A"
+        },
+        {
+          "start": 17,
+          "end": 36,
+          "target": "B",
+          "from": "A"
+        }
+      ],
+      "posture": [
+        {
+          "frame": 1,
+          "lean": 0
+        },
+        {
+          "frame": 24,
+          "lean": 0.4
+        }
+      ],
+      "blinks": [
+        19
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "G01",
+      "start": 1,
+      "end": 18,
+      "loc": [
+        [
+          0.05,
+          -5.8,
+          1.8
+        ],
+        [
+          0.05,
+          -5.8,
+          1.8
+        ]
+      ],
+      "aim": [
+        [
+          0,
+          0.5,
+          1.13
+        ],
+        [
+          0,
+          0.5,
+          1.13
+        ]
+      ],
+      "lens": 48,
+      "subjects": [
+        "A",
+        "B",
+        "C"
+      ],
+      "intent": "第三人看着双方交涉",
+      "move": {
+        "type": "static"
+      },
+      "checks": [
+        {
+          "type": "attention",
+          "actor": "C",
+          "target": "A",
+          "frame": 12
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "start": 19,
+      "end": 36,
+      "loc": [
+        [
+          0.25,
+          -4.25,
+          1.7
+        ],
+        [
+          0.25,
+          -4.25,
+          1.7
+        ]
+      ],
+      "aim": [
+        [
+          0,
+          0.45,
+          1.29
+        ],
+        [
+          0,
+          0.45,
+          1.29
+        ]
+      ],
+      "lens": 53,
+      "subjects": [
+        "A",
+        "B",
+        "C"
+      ],
+      "intent": "递出文件，注意转向接收者",
+      "move": {
+        "type": "static"
+      },
+      "key_frames": [
+        22,
+        28
+      ],
+      "checks": [
+        {
+          "type": "hand_contact",
+          "actor": "A",
+          "hand": "R",
+          "other": "B",
+          "other_hand": "L",
+          "frame": 22,
+          "tolerance": 0.12,
+          "allow_step": true
+        },
+        {
+          "type": "attention",
+          "actor": "B",
+          "target": "C",
+          "frame": 28
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "floor",
+      "position": [
+        0,
+        0,
+        -0.13
+      ],
+      "size": [
+        16,
+        16,
+        0.25
+      ],
+      "material": "floor"
+    },
+    {
+      "id": "back wall",
+      "position": [
+        0,
+        4.7,
+        1.7
+      ],
+      "size": [
+        13,
+        0.25,
+        3.4
+      ],
+      "material": "plaster"
+    },
+    {
+      "id": "back base trim",
+      "position": [
+        0,
+        4.52,
+        0.12
+      ],
+      "size": [
+        13,
+        0.12,
+        0.22
+      ],
+      "material": "wood"
+    },
+    {
+      "id": "pillar left",
+      "position": [
+        -3.4,
+        2.9,
+        1.7
+      ],
+      "size": [
+        0.48,
+        0.48,
+        3.4
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "pillar right",
+      "position": [
+        3.4,
+        2.9,
+        1.7
+      ],
+      "size": [
+        0.48,
+        0.48,
+        3.4
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "lintel",
+      "position": [
+        0,
+        2.9,
+        3.25
+      ],
+      "size": [
+        7.3,
+        0.5,
+        0.33
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "wall panel left",
+      "position": [
+        -2.6,
+        4.52,
+        1.8
+      ],
+      "size": [
+        2.1,
+        0.1,
+        1.65
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "wall panel right",
+      "position": [
+        2.6,
+        4.52,
+        1.8
+      ],
+      "size": [
+        2.1,
+        0.1,
+        1.65
+      ],
+      "material": "metal"
+    }
+  ],
+  "props": [
+    {
+      "id": "document",
+      "position": [
+        -0.72,
+        -0.3,
+        1.1
+      ],
+      "size": [
+        0.18,
+        0.025,
+        0.25
+      ],
+      "material": "paper",
+      "ownership": [
+        {
+          "start": 1,
+          "end": 21,
+          "actor": "A",
+          "hand": "R"
+        },
+        {
+          "start": 22,
+          "end": 36,
+          "actor": "B",
+          "hand": "L"
+        }
+      ]
+    }
+  ],
+  "ambient": 0.11220000000000002,
+  "lights": [
+    {
+      "id": "side",
+      "position": [
+        -3,
+        -1.8,
+        3.5
+      ],
+      "target": [
+        0,
+        0,
+        1.1
+      ],
+      "energy": 1131.0,
+      "size": 3
+    },
+    {
+      "id": "edge",
+      "position": [
+        2,
+        3,
+        3.4
+      ],
+      "target": [
+        0,
+        0,
+        1.1
+      ],
+      "energy": 338.0,
+      "size": 2.2
+    },
+    {
+      "id": "bounce",
+      "position": [
+        3,
+        -3,
+        2.2
+      ],
+      "target": [
+        0,
+        0,
+        1
+      ],
+      "energy": 48.75,
+      "size": 3.5
+    }
+  ],
+  "render_samples": 12
+}

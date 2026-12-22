@@ -1,0 +1,39 @@
+{
+  "method": "AI visual review of sampled continuous render frames and key stills; no subjective full-speed playback claim",
+  "shots": [
+    {
+      "id": "S01",
+      "scores": {
+        "story": 74,
+        "composition": 78,
+        "performance": 64,
+        "lighting": 70,
+        "motion": 80,
+        "editing": 72
+      },
+      "evidence": [
+        "帧1、6、12、17：隔断前景及不同深度的人物，横移和转头提示关注变化。"
+      ],
+      "issues": [
+        "遮挡揭示较弱，缺乏更鲜明暗部层次。"
+      ]
+    },
+    {
+      "id": "S02",
+      "scores": {
+        "story": 73,
+        "composition": 75,
+        "performance": 66,
+        "lighting": 70,
+        "motion": 82,
+        "editing": 72
+      },
+      "evidence": [
+        "帧19、22、28、36：守门者转头走近，两人方向连续。"
+      ],
+      "issues": [
+        "紧张感主要由位置和视线承担，表演仍可加强。"
+      ]
+    }
+  ]
+}

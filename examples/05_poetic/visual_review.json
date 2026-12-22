@@ -1,0 +1,39 @@
+{
+  "method": "AI visual review of sampled continuous render frames and key stills; no subjective full-speed playback claim",
+  "shots": [
+    {
+      "id": "L01",
+      "scores": {
+        "story": 76,
+        "composition": 77,
+        "performance": 71,
+        "lighting": 70,
+        "motion": 81,
+        "editing": 72
+      },
+      "evidence": [
+        "帧1、6、12、17、18：先站在椅前，逐步后移并坐下，两把椅子关系明确。"
+      ],
+      "issues": [
+        "承重和膝髋姿态为简化解算，缺少真实重心转移。"
+      ]
+    },
+    {
+      "id": "L02",
+      "scores": {
+        "story": 76,
+        "composition": 79,
+        "performance": 66,
+        "lighting": 71,
+        "motion": 80,
+        "editing": 73
+      },
+      "evidence": [
+        "帧19、22、28、33、36：回望另一侧，空椅仍可见；微量滑动变焦表现停留。"
+      ],
+      "issues": [
+        "表情与呼吸幅度有限，节奏适合动作测试，余韵仍短。"
+      ]
+    }
+  ]
+}

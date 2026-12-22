@@ -1,0 +1,197 @@
+{
+  "title": "第三份意见",
+  "weights": {
+    "story": 25,
+    "composition": 20,
+    "performance": 20,
+    "lighting": 15,
+    "motion": 10,
+    "editing": 10
+  },
+  "shots": [
+    {
+      "id": "G01",
+      "scores": {
+        "story": 100.0,
+        "composition": 100.0,
+        "performance": 100.0,
+        "lighting": 100.0,
+        "motion": 100.0,
+        "editing": 100
+      },
+      "weighted_score": 100.0,
+      "weight_coverage": 100,
+      "issues": [],
+      "recommendations": [],
+      "image_statistics": [
+        {
+          "mean": 173.07,
+          "contrast": 31.56,
+          "clipped": 0.0
+        },
+        {
+          "mean": 172.93,
+          "contrast": 31.52,
+          "clipped": 0.0
+        },
+        {
+          "mean": 173.16,
+          "contrast": 31.39,
+          "clipped": 0.0
+        },
+        {
+          "mean": 172.95,
+          "contrast": 31.11,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "C",
+            "target": "A",
+            "frame": 12
+          },
+          "pass": true,
+          "measured": {
+            "target": "A",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "requires_visual_review": false,
+      "visual_review": {
+        "id": "G01",
+        "scores": {
+          "story": 79,
+          "composition": 78,
+          "performance": 71,
+          "lighting": 67,
+          "motion": 83,
+          "editing": 75
+        },
+        "evidence": [
+          "帧1、12、17、18：三角站位可读，文件从静置持有变为伸手递交。"
+        ],
+        "issues": [
+          "注意目标变化有依据，手指和握持细节简化。"
+        ]
+      },
+      "combined_scores": {
+        "story": 89.5,
+        "composition": 89.0,
+        "performance": 85.5,
+        "lighting": 83.5,
+        "motion": 91.5,
+        "editing": 87.5
+      },
+      "combined_score": 87.7
+    },
+    {
+      "id": "G02",
+      "scores": {
+        "story": 100.0,
+        "composition": 100.0,
+        "performance": 100.0,
+        "lighting": 100.0,
+        "motion": 100.0,
+        "editing": 100
+      },
+      "weighted_score": 100.0,
+      "weight_coverage": 100,
+      "issues": [],
+      "recommendations": [],
+      "image_statistics": [
+        {
+          "mean": 180.33,
+          "contrast": 26.15,
+          "clipped": 0.0
+        },
+        {
+          "mean": 180.56,
+          "contrast": 26.0,
+          "clipped": 0.0
+        },
+        {
+          "mean": 180.58,
+          "contrast": 25.98,
+          "clipped": 0.0
+        },
+        {
+          "mean": 180.59,
+          "contrast": 25.97,
+          "clipped": 0.0
+        },
+        {
+          "mean": 179.91,
+          "contrast": 27.33,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "hand_contact",
+            "actor": "A",
+            "hand": "R",
+            "other": "B",
+            "other_hand": "L",
+            "frame": 22,
+            "tolerance": 0.12,
+            "allow_step": true
+          },
+          "pass": true,
+          "measured": 0.0,
+          "visible_in_evidence": true
+        },
+        {
+          "check": {
+            "type": "attention",
+            "actor": "B",
+            "target": "C",
+            "frame": 28
+          },
+          "pass": true,
+          "measured": {
+            "target": "C",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "requires_visual_review": false,
+      "visual_review": {
+        "id": "G02",
+        "scores": {
+          "story": 82,
+          "composition": 76,
+          "performance": 76,
+          "lighting": 68,
+          "motion": 84,
+          "editing": 76
+        },
+        "evidence": [
+          "帧19、22、28、33、36：手部接触后文件由乙保持，甲收手；测得接触间隙和交接跳变均为0。"
+        ],
+        "issues": [
+          "双手中心重合属代理接触，精细握持需关节绑定。"
+        ]
+      },
+      "combined_scores": {
+        "story": 91.0,
+        "composition": 88.0,
+        "performance": 88.0,
+        "lighting": 84.0,
+        "motion": 92.0,
+        "editing": 88.0
+      },
+      "combined_score": 88.55
+    }
+  ],
+  "note": "Automated scores are measurable proxies. An AI/human visual review of rendered images and playback must evaluate narrative meaning, actual pose quality, contrast, movement and edit rhythm.",
+  "visual_review_scope": "AI visual review of sampled continuous render frames and key stills; no subjective full-speed playback claim",
+  "media_verified": true,
+  "blend_reopen_verified": true
+}

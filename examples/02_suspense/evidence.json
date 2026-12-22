@@ -1,0 +1,449 @@
+{
+  "S01": {
+    "motion": {
+      "type": "truck",
+      "path_m": 0.4,
+      "aim_shift_m": 0.0,
+      "framing": 0.0,
+      "subject_used": [
+        0.0,
+        0.800000011920929,
+        1.2799999713897705
+      ],
+      "dists": [
+        5.5537,
+        5.5537,
+        5.5538,
+        5.5538,
+        5.554,
+        5.5543,
+        5.5549,
+        5.5556,
+        5.5567,
+        5.558,
+        5.5596,
+        5.5613,
+        5.563,
+        5.5646,
+        5.5661,
+        5.5672,
+        5.5679,
+        5.5681
+      ],
+      "scale": 0.997,
+      "lens_scale": 1.0,
+      "distance_scale": 0.9974,
+      "frame_lock": true,
+      "screen_shift_mm": 0.0,
+      "subject_in_frame": true,
+      "approach_monotonic": false,
+      "effective": true,
+      "focus_distance": [],
+      "collisions": {
+        "status": "clear",
+        "hits": [],
+        "method": "swept_padded_aabb",
+        "radius_m": 0.1
+      }
+    },
+    "samples": [
+      {
+        "frame": 1,
+        "image": "stills/S01_0001.png",
+        "people": {
+          "Xu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.429,
+                0.619
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.381,
+                0.272
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.482,
+                0.245
+              ],
+              "inside": true
+            },
+            "attention": [
+              1.4,
+              1,
+              1.1
+            ],
+            "sit": 0.0,
+            "origin": [
+              -0.6499999761581421,
+              0.10000000149011612,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 9,
+        "image": "stills/S01_0009.png",
+        "people": {
+          "Xu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.426,
+                0.624
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.38,
+                0.279
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.478,
+                0.253
+              ],
+              "inside": true
+            },
+            "attention": [
+              1.4,
+              1,
+              1.1
+            ],
+            "sit": 0.0,
+            "origin": [
+              -0.6499999761581421,
+              0.10000000149011612,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 18,
+        "image": "stills/S01_0018.png",
+        "people": {
+          "Xu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.422,
+                0.62
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.379,
+                0.279
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.471,
+                0.252
+              ],
+              "inside": true
+            },
+            "attention": "Gate",
+            "sit": 0.0,
+            "origin": [
+              -0.6499999761581421,
+              0.10000000149011612,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      }
+    ]
+  },
+  "S02": {
+    "motion": {
+      "type": "static",
+      "path_m": 0.0,
+      "aim_shift_m": 0.0,
+      "framing": 0.0,
+      "subject_used": [
+        0.44999998807907104,
+        0.699999988079071,
+        1.350000023841858
+      ],
+      "dists": [
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037,
+        4.2037
+      ],
+      "scale": 1.0,
+      "lens_scale": 1.0,
+      "distance_scale": 1.0,
+      "frame_lock": true,
+      "screen_shift_mm": 0.0,
+      "subject_in_frame": true,
+      "approach_monotonic": true,
+      "effective": false,
+      "focus_distance": [],
+      "collisions": {
+        "status": "clear",
+        "hits": [],
+        "method": "swept_padded_aabb",
+        "radius_m": 0.1
+      }
+    },
+    "samples": [
+      {
+        "frame": 19,
+        "image": "stills/S02_0019.png",
+        "people": {
+          "Xu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.191,
+                0.616
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.181,
+                0.219
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.209,
+                0.167
+              ],
+              "inside": true
+            },
+            "attention": "Gate",
+            "sit": 0.0,
+            "origin": [
+              -0.6499999761581421,
+              0.10000000149011612,
+              0.0
+            ]
+          },
+          "Gate": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.642,
+                0.611
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.696,
+                0.275
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.589,
+                0.297
+              ],
+              "inside": true
+            },
+            "attention": "Xu",
+            "sit": 0.0,
+            "origin": [
+              1.0807691812515259,
+              1.1884615421295166,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 27,
+        "image": "stills/S02_0027.png",
+        "people": {
+          "Xu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.191,
+                0.609
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.181,
+                0.212
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.209,
+                0.159
+              ],
+              "inside": true
+            },
+            "attention": "Gate",
+            "sit": 0.0,
+            "origin": [
+              -0.6499999761581421,
+              0.10000000149011612,
+              0.0
+            ]
+          },
+          "Gate": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.584,
+                0.606
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.638,
+                0.249
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.533,
+                0.276
+              ],
+              "inside": true
+            },
+            "attention": "Xu",
+            "sit": 0.0,
+            "origin": [
+              0.8038461208343506,
+              0.942307710647583,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 36,
+        "image": "stills/S02_0036.png",
+        "people": {
+          "Xu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.191,
+                0.608
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.181,
+                0.211
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.209,
+                0.158
+              ],
+              "inside": true
+            },
+            "attention": "Gate",
+            "sit": 0.0,
+            "origin": [
+              -0.6499999761581421,
+              0.10000000149011612,
+              0.0
+            ]
+          },
+          "Gate": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.561,
+                0.602
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.607,
+                0.236
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.518,
+                0.268
+              ],
+              "inside": true
+            },
+            "attention": "Xu",
+            "sit": 0.0,
+            "origin": [
+              0.699999988079071,
+              0.8500000238418579,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      }
+    ]
+  }
+}

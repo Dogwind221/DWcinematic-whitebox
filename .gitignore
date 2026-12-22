@@ -7,3 +7,7 @@ Thumbs.db
 *.mp4
 *.wav
 *.m4a
+
+# Original reproducible examples
+!examples/*/scene.blend
+!examples/*/preview.mp4

@@ -1,0 +1,455 @@
+{
+  "version": 1,
+  "title": "最后一程",
+  "script": "跑者沿走廊赶到守门人身边，步伐逐渐停止，二人伸手在入口相接。",
+  "fps": 12,
+  "resolution": [
+    640,
+    360
+  ],
+  "actors": [
+    {
+      "id": "Runner",
+      "position": [
+        -1.8,
+        0.25,
+        0
+      ],
+      "yaw": 90,
+      "gray": 0.24,
+      "face_path": true,
+      "path": [
+        {
+          "frame": 1,
+          "position": [
+            -1.8,
+            0.25,
+            0
+          ]
+        },
+        {
+          "frame": 16,
+          "position": [
+            0.15,
+            0.25,
+            0
+          ]
+        },
+        {
+          "frame": 28,
+          "position": [
+            1.64,
+            0.25,
+            0
+          ]
+        },
+        {
+          "frame": 36,
+          "position": [
+            1.64,
+            0.25,
+            0
+          ]
+        }
+      ],
+      "attention": [
+        {
+          "start": 1,
+          "end": 36,
+          "target": [
+            2.8,
+            0.25,
+            1.2
+          ]
+        }
+      ],
+      "hands": {
+        "R": [
+          {
+            "start": 26,
+            "end": 36,
+            "target": [
+              2.13,
+              0.25,
+              1.16
+            ],
+            "blend": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "Keeper",
+      "position": [
+        2.45,
+        0.25,
+        0
+      ],
+      "yaw": -90,
+      "gray": 0.65,
+      "attention": [
+        {
+          "start": 1,
+          "end": 36,
+          "target": "Runner"
+        }
+      ],
+      "hands": {
+        "L": [
+          {
+            "start": 24,
+            "end": 36,
+            "target": [
+              2.13,
+              0.25,
+              1.16
+            ],
+            "blend": 6
+          }
+        ]
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "A01",
+      "start": 1,
+      "end": 16,
+      "loc": [
+        [
+          -1.65,
+          -4.8,
+          1.46
+        ],
+        [
+          -1.65,
+          -4.8,
+          1.46
+        ]
+      ],
+      "aim": [
+        [
+          -0.55,
+          0.25,
+          1.05
+        ],
+        [
+          -0.55,
+          0.25,
+          1.05
+        ]
+      ],
+      "lens": 44,
+      "subjects": [
+        "Runner"
+      ],
+      "intent": "侧跟追踪奔赴路线",
+      "move": {
+        "type": "follow",
+        "target_path": [
+          {
+            "frame": 1,
+            "position": [
+              -1.8,
+              0.25,
+              0
+            ]
+          },
+          {
+            "frame": 16,
+            "position": [
+              0.15,
+              0.25,
+              0
+            ]
+          }
+        ]
+      },
+      "checks": [
+        {
+          "type": "at_position",
+          "actor": "Runner",
+          "target": [
+            0.15,
+            0.25,
+            0
+          ],
+          "frame": 16
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "start": 17,
+      "end": 36,
+      "loc": [
+        [
+          1.5,
+          -5.2,
+          1.48
+        ],
+        [
+          1.5,
+          -5.2,
+          1.48
+        ]
+      ],
+      "aim": [
+        [
+          1.6,
+          0.25,
+          1.13
+        ],
+        [
+          1.6,
+          0.25,
+          1.13
+        ]
+      ],
+      "lens": 50,
+      "subjects": [
+        "Runner",
+        "Keeper"
+      ],
+      "intent": "到达入口，伸手接触",
+      "move": {
+        "type": "static"
+      },
+      "key_frames": [
+        29,
+        33
+      ],
+      "checks": [
+        {
+          "type": "hand_contact",
+          "actor": "Runner",
+          "hand": "R",
+          "other": "Keeper",
+          "other_hand": "L",
+          "frame": 33,
+          "tolerance": 0.1
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "floor",
+      "position": [
+        0,
+        0,
+        -0.13
+      ],
+      "size": [
+        16,
+        16,
+        0.25
+      ],
+      "material": "floor"
+    },
+    {
+      "id": "back wall",
+      "position": [
+        0,
+        4.7,
+        1.7
+      ],
+      "size": [
+        13,
+        0.25,
+        3.4
+      ],
+      "material": "plaster"
+    },
+    {
+      "id": "back base trim",
+      "position": [
+        0,
+        4.52,
+        0.12
+      ],
+      "size": [
+        13,
+        0.12,
+        0.22
+      ],
+      "material": "wood"
+    },
+    {
+      "id": "pillar left",
+      "position": [
+        -3.4,
+        2.9,
+        1.7
+      ],
+      "size": [
+        0.48,
+        0.48,
+        3.4
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "pillar right",
+      "position": [
+        3.4,
+        2.9,
+        1.7
+      ],
+      "size": [
+        0.48,
+        0.48,
+        3.4
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "lintel",
+      "position": [
+        0,
+        2.9,
+        3.25
+      ],
+      "size": [
+        7.3,
+        0.5,
+        0.33
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "wall panel left",
+      "position": [
+        -2.6,
+        4.52,
+        1.8
+      ],
+      "size": [
+        2.1,
+        0.1,
+        1.65
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "wall panel right",
+      "position": [
+        2.6,
+        4.52,
+        1.8
+      ],
+      "size": [
+        2.1,
+        0.1,
+        1.65
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "gate post",
+      "position": [
+        2.75,
+        1.25,
+        1.5
+      ],
+      "size": [
+        0.25,
+        0.35,
+        3
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "gate header",
+      "position": [
+        2,
+        1.25,
+        2.95
+      ],
+      "size": [
+        1.8,
+        0.35,
+        0.18
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "corridor pilaster",
+      "position": [
+        -3.8,
+        3.8,
+        1.65
+      ],
+      "size": [
+        0.38,
+        0.38,
+        3.3
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "gate return wall",
+      "position": [
+        3.4,
+        3.8,
+        1.7
+      ],
+      "size": [
+        0.24,
+        1.5,
+        3.4
+      ],
+      "material": "plaster"
+    }
+  ],
+  "props": [],
+  "ambient": 0.11220000000000002,
+  "lights": [
+    {
+      "id": "side",
+      "position": [
+        -3,
+        -1.8,
+        3.5
+      ],
+      "target": [
+        0,
+        0,
+        1.1
+      ],
+      "energy": 1478.9999999999998,
+      "size": 3
+    },
+    {
+      "id": "edge",
+      "position": [
+        2,
+        3,
+        3.4
+      ],
+      "target": [
+        0,
+        0,
+        1.1
+      ],
+      "energy": 442.0,
+      "size": 2.2
+    },
+    {
+      "id": "bounce",
+      "position": [
+        3,
+        -3,
+        2.2
+      ],
+      "target": [
+        0,
+        0,
+        1
+      ],
+      "energy": 63.75,
+      "size": 3.5
+    }
+  ],
+  "render_samples": 12
+}

@@ -10,12 +10,19 @@
 - 按剧情需要选用 15 位导演的代表镜头手法，说明适用条件、实现方式和失败条件；默认仍以《繁花》为主。
 - 根据剧本语义选择风、重逢、告别、等待等意境手法，落实为角色、环境与相机的可播放变化；区分真实环境、比喻、否定和回忆。
 - 设计景别、前景框景、留白、镜面、回头揭示、动作调度与剪辑切点。
-- 把运镜写成显式字段（推进/拉远/横移/升降/环绕/变焦 + 缓动 + 取景跟踪），解算成相机路径并自检位移与放大倍率，避免运镜只停留在文字描述或坐标差暗示。
+- 本地镜头知识检索：按情绪、关系、空间、节奏、叙事信息从参考文档返回候选及证据，默认保留《繁花》摄影方向。
+- 逐帧运镜解算：推进、横移、升降、圆弧环绕、变焦、跟拍、复合运动、滑动变焦及独立焦点转移；自检投影倍率、主体点入框、声明的静态障碍包围盒。
 - 协调相机、焦点和动作，设计选择性的慢动作、抽帧与声音提示。
 - 按关键帧、切点、动作连续性和剧情覆盖进行渲染检查。
 - 制作任务交付 `.blend`、英雄机位图、白模预演视频及分镜和 QA 记录。
 
 这是供 AI 编程代理读取的技能指令（SKILL.md 格式），不是 Blender 插件或独立的一键生成程序。实际制作需要可执行 Blender 操作的环境；可搭配 Blender MCP。已在 DeepSeek Harness（DSH）中以 skill 形式验证可用，见下方安装说明。不同剧本的完成度仍须通过实际渲染验证。
+
+## 白模执行与案例
+
+- 可移植 JSON 分镜、角色表演解算及 Blender 执行接口：[标准分镜执行及评分](references/storyboard-execution.md)。
+- [人物表演与调度](references/performance-and-blocking.md) 介绍眼神、走位、接触和反应节拍。
+- [五类原创白模案例](examples/README.md)：完整预演视频、可编辑工程、JSON 分镜、实际渲染与评分记录。agents/demo_cases.py 可生成五类初始测试场景。
 
 ## 安装
 
@@ -74,6 +81,12 @@ git clone https://github.com/Dogwind221/DWcinematic-whitebox.git "$env:USERPROFI
 
 ## 使用
 
+从仓库或技能根目录运行本地参考检索（Python 标准库）：
+
+    python agents/shot_search.py --query "雨夜重逢" --emotion "克制" --rhythm "停留"
+
+运镜接口与示例见 [运镜选择与轨迹设计](references/camera-movement-design.md)。
+
 向支持此技能的代理提供剧本正文或可读取的文件，并输入：
 
 > 使用 $cinematic-whitebox，完整读取这份剧本，以《繁花》摄影风格为主，自动拆场、推导资产和分镜，制作白模剧情预演并渲染验收。
@@ -96,7 +109,7 @@ git clone https://github.com/Dogwind221/DWcinematic-whitebox.git "$env:USERPROFI
 - [《繁花》基础参考](references/fanhua-case.md)：构图、光影与参数使用边界。
 - [《繁花》补充](references/fanhua-dongkente.md)：碎片切镜、回头、留白、镜面与音乐起落点。
 - [动作驱动运镜](references/motivated-camera.md)：动作同步、焦点路径与切点衔接。
-- [运镜解算器](agents/camera_motion.py)：把 `move` 声明（dolly/truck/pedestal/arc/zoom/static）解算成端点位移与焦距变化，并提供位移、放大倍率、构图漂移自检。可脱离 Blender 单独运行：`python agents/camera_motion.py`。
+- [运镜解算器](agents/camera_motion.py)：把 `move` 声明解算成逐帧位置、朝向、焦距与可选焦点距离，并提供位移、放大倍率、构图漂移自检。可脱离 Blender 单独运行：`python agents/camera_motion.py`。
 
 ## 来源与验证范围
 
@@ -104,7 +117,7 @@ git clone https://github.com/Dogwind221/DWcinematic-whitebox.git "$env:USERPROFI
 
 各参考文档标注视频链接、时间段以及观察与工程推导的区别。110 项采用全时段抽样、重点补核及字幕或机器转写研习，具体缺失见各参考。仓库不分发原视频、音频、字幕或抽帧，不代表原作者背书。
 
-技能格式已校验；尚未对各种题材开展系统化端到端渲染测试。源自试作的经验不应当作对所有剧本的质量保证。
+技能格式已校验，并完成五类原创微场景的 Blender 端到端渲染与复查。案例是简化白模代理验证，具体限制见案例索引。
 
 ## 维护安装目录
 

@@ -1,0 +1,482 @@
+{
+  "version": 1,
+  "title": "空位",
+  "script": "候车者独自坐下，凝视门口片刻，随后看向另一边。空椅与重复的空间说明等待仍在继续。",
+  "fps": 12,
+  "resolution": [
+    640,
+    360
+  ],
+  "actors": [
+    {
+      "id": "Waiter",
+      "position": [
+        0,
+        -0.58,
+        0
+      ],
+      "yaw": 180,
+      "gray": 0.24,
+      "attention": [
+        {
+          "start": 1,
+          "end": 12,
+          "target": [
+            0,
+            -3,
+            1.45
+          ]
+        },
+        {
+          "start": 13,
+          "end": 36,
+          "target": [
+            2,
+            -0.2,
+            1.35
+          ],
+          "turn_frames": 10
+        }
+      ],
+      "posture": [
+        {
+          "frame": 1,
+          "sit": 0,
+          "breath": 0.7
+        },
+        {
+          "frame": 5,
+          "sit": 0
+        },
+        {
+          "frame": 15,
+          "sit": 1,
+          "breath": 0.5
+        },
+        {
+          "frame": 36,
+          "sit": 1,
+          "lean": 0.22,
+          "breath": 0.3
+        }
+      ],
+      "blinks": [
+        8,
+        23
+      ],
+      "path": [
+        {
+          "frame": 1,
+          "position": [
+            0,
+            -0.58,
+            0
+          ]
+        },
+        {
+          "frame": 7,
+          "position": [
+            0,
+            -0.36,
+            0
+          ]
+        },
+        {
+          "frame": 15,
+          "position": [
+            0,
+            0.08,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "L01",
+      "start": 1,
+      "end": 18,
+      "loc": [
+        [
+          -2,
+          -5.7,
+          1.55
+        ],
+        [
+          -2,
+          -5.7,
+          1.55
+        ]
+      ],
+      "aim": [
+        [
+          0,
+          0.35,
+          1.05
+        ],
+        [
+          0,
+          0.35,
+          1.05
+        ]
+      ],
+      "lens": 43,
+      "subjects": [
+        "Waiter"
+      ],
+      "intent": "坐下，等待成为动作",
+      "move": {
+        "type": "static"
+      },
+      "checks": [
+        {
+          "type": "seated",
+          "actor": "Waiter",
+          "frame": 18
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "start": 19,
+      "end": 36,
+      "loc": [
+        [
+          -0.5,
+          -3.9,
+          1.35
+        ],
+        [
+          -0.5,
+          -3.9,
+          1.35
+        ]
+      ],
+      "aim": [
+        [
+          0.35,
+          0.25,
+          1.02
+        ],
+        [
+          0.35,
+          0.25,
+          1.02
+        ]
+      ],
+      "lens": 42,
+      "subjects": [
+        "Waiter"
+      ],
+      "intent": "视线从门口回到空处",
+      "move": {
+        "type": "dolly_zoom",
+        "distance": 0.34,
+        "framing": 0
+      },
+      "checks": [
+        {
+          "type": "attention",
+          "actor": "Waiter",
+          "target": [
+            2,
+            -0.2,
+            1.35
+          ],
+          "frame": 30
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "floor",
+      "position": [
+        0,
+        0,
+        -0.13
+      ],
+      "size": [
+        16,
+        16,
+        0.25
+      ],
+      "material": "floor"
+    },
+    {
+      "id": "back wall",
+      "position": [
+        0,
+        4.7,
+        1.7
+      ],
+      "size": [
+        13,
+        0.25,
+        3.4
+      ],
+      "material": "plaster"
+    },
+    {
+      "id": "back base trim",
+      "position": [
+        0,
+        4.52,
+        0.12
+      ],
+      "size": [
+        13,
+        0.12,
+        0.22
+      ],
+      "material": "wood"
+    },
+    {
+      "id": "pillar left",
+      "position": [
+        -3.4,
+        2.9,
+        1.7
+      ],
+      "size": [
+        0.48,
+        0.48,
+        3.4
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "pillar right",
+      "position": [
+        3.4,
+        2.9,
+        1.7
+      ],
+      "size": [
+        0.48,
+        0.48,
+        3.4
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "lintel",
+      "position": [
+        0,
+        2.9,
+        3.25
+      ],
+      "size": [
+        7.3,
+        0.5,
+        0.33
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "wall panel left",
+      "position": [
+        -2.6,
+        4.52,
+        1.8
+      ],
+      "size": [
+        2.1,
+        0.1,
+        1.65
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "wall panel right",
+      "position": [
+        2.6,
+        4.52,
+        1.8
+      ],
+      "size": [
+        2.1,
+        0.1,
+        1.65
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "seat",
+      "position": [
+        0,
+        0.13,
+        0.51
+      ],
+      "size": [
+        0.62,
+        0.58,
+        0.11
+      ],
+      "material": "wood"
+    },
+    {
+      "id": "chair back",
+      "position": [
+        0,
+        0.4,
+        0.9
+      ],
+      "size": [
+        0.62,
+        0.08,
+        0.66
+      ],
+      "material": "wood"
+    },
+    {
+      "id": "chair leg -0.24 -0.08",
+      "position": [
+        -0.24,
+        -0.08,
+        0.24
+      ],
+      "size": [
+        0.07,
+        0.07,
+        0.48
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "chair leg -0.24 0.32",
+      "position": [
+        -0.24,
+        0.32,
+        0.24
+      ],
+      "size": [
+        0.07,
+        0.07,
+        0.48
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "chair leg 0.24 -0.08",
+      "position": [
+        0.24,
+        -0.08,
+        0.24
+      ],
+      "size": [
+        0.07,
+        0.07,
+        0.48
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "chair leg 0.24 0.32",
+      "position": [
+        0.24,
+        0.32,
+        0.24
+      ],
+      "size": [
+        0.07,
+        0.07,
+        0.48
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "empty seat",
+      "position": [
+        1.45,
+        1.15,
+        0.48
+      ],
+      "size": [
+        0.68,
+        0.6,
+        0.13
+      ],
+      "material": "wood"
+    },
+    {
+      "id": "empty seat pedestal",
+      "position": [
+        1.45,
+        1.15,
+        0.22
+      ],
+      "size": [
+        0.16,
+        0.16,
+        0.44
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "empty chair back",
+      "position": [
+        1.45,
+        1.4,
+        0.9
+      ],
+      "size": [
+        0.68,
+        0.09,
+        0.62
+      ],
+      "material": "wood"
+    }
+  ],
+  "props": [],
+  "ambient": 0.0748,
+  "lights": [
+    {
+      "id": "side",
+      "position": [
+        -2.5,
+        -1.2,
+        3.3
+      ],
+      "target": [
+        0,
+        0,
+        1.1
+      ],
+      "energy": 783.0,
+      "size": 2
+    },
+    {
+      "id": "edge",
+      "position": [
+        2,
+        3,
+        3.4
+      ],
+      "target": [
+        0,
+        0,
+        1.1
+      ],
+      "energy": 234.0,
+      "size": 2.2
+    },
+    {
+      "id": "bounce",
+      "position": [
+        3,
+        -3,
+        2.2
+      ],
+      "target": [
+        0,
+        0,
+        1
+      ],
+      "energy": 33.75,
+      "size": 3.5
+    }
+  ],
+  "render_samples": 12
+}

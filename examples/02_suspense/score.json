@@ -1,0 +1,167 @@
+{
+  "title": "隔门",
+  "weights": {
+    "story": 25,
+    "composition": 20,
+    "performance": 20,
+    "lighting": 15,
+    "motion": 10,
+    "editing": 10
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "scores": {
+        "story": 100.0,
+        "composition": 100.0,
+        "performance": 100.0,
+        "lighting": 100.0,
+        "motion": 100.0,
+        "editing": 100
+      },
+      "weighted_score": 100.0,
+      "weight_coverage": 100,
+      "issues": [],
+      "recommendations": [],
+      "image_statistics": [
+        {
+          "mean": 164.73,
+          "contrast": 28.33,
+          "clipped": 0.0
+        },
+        {
+          "mean": 164.65,
+          "contrast": 28.45,
+          "clipped": 0.0
+        },
+        {
+          "mean": 164.56,
+          "contrast": 28.6,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "Xu",
+            "target": "Gate",
+            "frame": 16
+          },
+          "pass": true,
+          "measured": {
+            "target": "Gate",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "requires_visual_review": false,
+      "visual_review": {
+        "id": "S01",
+        "scores": {
+          "story": 74,
+          "composition": 78,
+          "performance": 64,
+          "lighting": 70,
+          "motion": 80,
+          "editing": 72
+        },
+        "evidence": [
+          "帧1、6、12、17：隔断前景及不同深度的人物，横移和转头提示关注变化。"
+        ],
+        "issues": [
+          "遮挡揭示较弱，缺乏更鲜明暗部层次。"
+        ]
+      },
+      "combined_scores": {
+        "story": 87.0,
+        "composition": 89.0,
+        "performance": 82.0,
+        "lighting": 85.0,
+        "motion": 90.0,
+        "editing": 86.0
+      },
+      "combined_score": 86.3
+    },
+    {
+      "id": "S02",
+      "scores": {
+        "story": 100.0,
+        "composition": 100.0,
+        "performance": 100.0,
+        "lighting": 100.0,
+        "motion": 100.0,
+        "editing": 100
+      },
+      "weighted_score": 100.0,
+      "weight_coverage": 100,
+      "issues": [],
+      "recommendations": [],
+      "image_statistics": [
+        {
+          "mean": 158.46,
+          "contrast": 29.75,
+          "clipped": 0.0
+        },
+        {
+          "mean": 158.0,
+          "contrast": 29.89,
+          "clipped": 0.0
+        },
+        {
+          "mean": 157.97,
+          "contrast": 29.94,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "Gate",
+            "target": "Xu",
+            "frame": 30
+          },
+          "pass": true,
+          "measured": {
+            "target": "Xu",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "requires_visual_review": false,
+      "visual_review": {
+        "id": "S02",
+        "scores": {
+          "story": 73,
+          "composition": 75,
+          "performance": 66,
+          "lighting": 70,
+          "motion": 82,
+          "editing": 72
+        },
+        "evidence": [
+          "帧19、22、28、36：守门者转头走近，两人方向连续。"
+        ],
+        "issues": [
+          "紧张感主要由位置和视线承担，表演仍可加强。"
+        ]
+      },
+      "combined_scores": {
+        "story": 86.5,
+        "composition": 87.5,
+        "performance": 83.0,
+        "lighting": 85.0,
+        "motion": 91.0,
+        "editing": 86.0
+      },
+      "combined_score": 86.17
+    }
+  ],
+  "note": "Automated scores are measurable proxies. An AI/human visual review of rendered images and playback must evaluate narrative meaning, actual pose quality, contrast, movement and edit rhythm.",
+  "visual_review_scope": "AI visual review of sampled continuous render frames and key stills; no subjective full-speed playback claim",
+  "media_verified": true,
+  "blend_reopen_verified": true
+}

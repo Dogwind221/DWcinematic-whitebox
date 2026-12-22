@@ -7,10 +7,10 @@ DEST = ROOT / "skills" / "cinematic-whitebox"
 
 def source_files():
     files = subprocess.check_output(
-        ["git", "ls-files", "-z", "--", "SKILL.md", "LICENSE", "agents", "references"],
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", "SKILL.md", "LICENSE", "agents", "references"],
         cwd=ROOT,
     ).decode("utf-8").split("\0")
-    return [Path(file) for file in files if file]
+    return sorted({Path(file) for file in files if file and (ROOT / file).is_file()})
 
 def main():
     import argparse

@@ -1,0 +1,167 @@
+{
+  "title": "檐下重逢",
+  "weights": {
+    "story": 25,
+    "composition": 20,
+    "performance": 20,
+    "lighting": 15,
+    "motion": 10,
+    "editing": 10
+  },
+  "shots": [
+    {
+      "id": "R01",
+      "scores": {
+        "story": 100.0,
+        "composition": 100.0,
+        "performance": 100.0,
+        "lighting": 100.0,
+        "motion": 100.0,
+        "editing": 100
+      },
+      "weighted_score": 100.0,
+      "weight_coverage": 100,
+      "issues": [],
+      "recommendations": [],
+      "image_statistics": [
+        {
+          "mean": 151.72,
+          "contrast": 34.83,
+          "clipped": 0.0
+        },
+        {
+          "mean": 151.6,
+          "contrast": 34.72,
+          "clipped": 0.0
+        },
+        {
+          "mean": 151.55,
+          "contrast": 34.67,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "Lin",
+            "target": "Yu",
+            "frame": 18
+          },
+          "pass": true,
+          "measured": {
+            "target": "Yu",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "requires_visual_review": false,
+      "visual_review": {
+        "id": "R01",
+        "scores": {
+          "story": 77,
+          "composition": 74,
+          "performance": 68,
+          "lighting": 66,
+          "motion": 84,
+          "editing": 73
+        },
+        "evidence": [
+          "帧1、6、12、18：两人由进入、停步到相认；间距变化可见，头部反应较小。"
+        ],
+        "issues": [
+          "双人轮廓清楚，步态与面部表达仍偏代理化。"
+        ]
+      },
+      "combined_scores": {
+        "story": 88.5,
+        "composition": 87.0,
+        "performance": 84.0,
+        "lighting": 83.0,
+        "motion": 92.0,
+        "editing": 86.5
+      },
+      "combined_score": 86.62
+    },
+    {
+      "id": "R02",
+      "scores": {
+        "story": 100.0,
+        "composition": 100.0,
+        "performance": 100.0,
+        "lighting": 100.0,
+        "motion": 100.0,
+        "editing": 100
+      },
+      "weighted_score": 100.0,
+      "weight_coverage": 100,
+      "issues": [],
+      "recommendations": [],
+      "image_statistics": [
+        {
+          "mean": 150.49,
+          "contrast": 36.41,
+          "clipped": 0.0
+        },
+        {
+          "mean": 151.01,
+          "contrast": 36.45,
+          "clipped": 0.0
+        },
+        {
+          "mean": 151.68,
+          "contrast": 36.51,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "Yu",
+            "target": "Lin",
+            "frame": 30
+          },
+          "pass": true,
+          "measured": {
+            "target": "Lin",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "requires_visual_review": false,
+      "visual_review": {
+        "id": "R02",
+        "scores": {
+          "story": 75,
+          "composition": 77,
+          "performance": 64,
+          "lighting": 69,
+          "motion": 83,
+          "editing": 69
+        },
+        "evidence": [
+          "帧19、22、28、36：两人留在原位，轻推保持距离及空处；修复初版画框边缘。"
+        ],
+        "issues": [
+          "反应停留短，缺少独立可读的面部表情。"
+        ]
+      },
+      "combined_scores": {
+        "story": 87.5,
+        "composition": 88.5,
+        "performance": 82.0,
+        "lighting": 84.5,
+        "motion": 91.5,
+        "editing": 84.5
+      },
+      "combined_score": 86.25
+    }
+  ],
+  "note": "Automated scores are measurable proxies. An AI/human visual review of rendered images and playback must evaluate narrative meaning, actual pose quality, contrast, movement and edit rhythm.",
+  "visual_review_scope": "AI visual review of sampled continuous render frames and key stills; no subjective full-speed playback claim",
+  "media_verified": true,
+  "blend_reopen_verified": true
+}

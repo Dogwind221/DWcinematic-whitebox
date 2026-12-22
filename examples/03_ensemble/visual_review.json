@@ -1,0 +1,39 @@
+{
+  "method": "AI visual review of sampled continuous render frames and key stills; no subjective full-speed playback claim",
+  "shots": [
+    {
+      "id": "G01",
+      "scores": {
+        "story": 79,
+        "composition": 78,
+        "performance": 71,
+        "lighting": 67,
+        "motion": 83,
+        "editing": 75
+      },
+      "evidence": [
+        "帧1、12、17、18：三角站位可读，文件从静置持有变为伸手递交。"
+      ],
+      "issues": [
+        "注意目标变化有依据，手指和握持细节简化。"
+      ]
+    },
+    {
+      "id": "G02",
+      "scores": {
+        "story": 82,
+        "composition": 76,
+        "performance": 76,
+        "lighting": 68,
+        "motion": 84,
+        "editing": 76
+      },
+      "evidence": [
+        "帧19、22、28、33、36：手部接触后文件由乙保持，甲收手；测得接触间隙和交接跳变均为0。"
+      ],
+      "issues": [
+        "双手中心重合属代理接触，精细握持需关节绑定。"
+      ]
+    }
+  ]
+}

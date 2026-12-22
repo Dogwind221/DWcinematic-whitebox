@@ -1,0 +1,471 @@
+{
+  "version": 1,
+  "title": "檐下重逢",
+  "script": "檐下，林从一侧走近，先认出余。余迟了一拍回望。两人停在原处，谁也没有进一步靠近。",
+  "fps": 12,
+  "resolution": [
+    640,
+    360
+  ],
+  "actors": [
+    {
+      "id": "Lin",
+      "position": [
+        -1.35,
+        0,
+        0
+      ],
+      "yaw": -95,
+      "gray": 0.24,
+      "path": [
+        {
+          "frame": 1,
+          "position": [
+            -1.35,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 10,
+          "position": [
+            -0.95,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 19,
+          "position": [
+            -0.95,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 36,
+          "position": [
+            -0.95,
+            0,
+            0
+          ]
+        }
+      ],
+      "facing": [
+        {
+          "frame": 1,
+          "yaw": 90
+        },
+        {
+          "frame": 10,
+          "yaw": 83
+        }
+      ],
+      "attention": [
+        {
+          "start": 1,
+          "end": 8,
+          "target": [
+            0,
+            2,
+            1.4
+          ]
+        },
+        {
+          "start": 9,
+          "end": 36,
+          "target": "Yu",
+          "turn_frames": 7
+        }
+      ],
+      "blinks": [
+        20
+      ]
+    },
+    {
+      "id": "Yu",
+      "position": [
+        1.1,
+        0.45,
+        0
+      ],
+      "yaw": -100,
+      "gray": 0.57,
+      "attention": [
+        {
+          "start": 1,
+          "end": 13,
+          "target": [
+            0,
+            2,
+            1.3
+          ]
+        },
+        {
+          "start": 14,
+          "end": 36,
+          "target": "Lin",
+          "turn_frames": 6
+        }
+      ],
+      "posture": [
+        {
+          "frame": 1,
+          "breath": 0.9
+        },
+        {
+          "frame": 24,
+          "breath": 0.35
+        }
+      ],
+      "blinks": [
+        14,
+        32
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "R01",
+      "start": 1,
+      "end": 18,
+      "loc": [
+        [
+          0.15,
+          -5.3,
+          1.45
+        ],
+        [
+          0.15,
+          -5.3,
+          1.45
+        ]
+      ],
+      "aim": [
+        [
+          0,
+          0.2,
+          1.1
+        ],
+        [
+          0,
+          0.2,
+          1.1
+        ]
+      ],
+      "lens": 43,
+      "subjects": [
+        "Lin",
+        "Yu"
+      ],
+      "intent": "从入口发现故人",
+      "move": {
+        "type": "static"
+      },
+      "checks": [
+        {
+          "type": "attention",
+          "actor": "Lin",
+          "target": "Yu",
+          "frame": 18
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "start": 19,
+      "end": 36,
+      "loc": [
+        [
+          0.32,
+          -4.05,
+          1.52
+        ],
+        [
+          0.32,
+          -4.05,
+          1.52
+        ]
+      ],
+      "aim": [
+        [
+          0.08,
+          0.15,
+          1.28
+        ],
+        [
+          0.08,
+          0.15,
+          1.28
+        ]
+      ],
+      "lens": 44.2,
+      "subjects": [
+        "Lin",
+        "Yu"
+      ],
+      "intent": "两人认出后，仍保持距离",
+      "move": {
+        "type": "dolly",
+        "distance": 0.22,
+        "framing": 0
+      },
+      "checks": [
+        {
+          "type": "attention",
+          "actor": "Yu",
+          "target": "Lin",
+          "frame": 30
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "floor",
+      "position": [
+        0,
+        0,
+        -0.13
+      ],
+      "size": [
+        16,
+        16,
+        0.25
+      ],
+      "material": "floor"
+    },
+    {
+      "id": "back wall",
+      "position": [
+        0,
+        4.7,
+        1.7
+      ],
+      "size": [
+        13,
+        0.25,
+        3.4
+      ],
+      "material": "plaster"
+    },
+    {
+      "id": "back base trim",
+      "position": [
+        0,
+        4.52,
+        0.12
+      ],
+      "size": [
+        13,
+        0.12,
+        0.22
+      ],
+      "material": "wood"
+    },
+    {
+      "id": "pillar left",
+      "position": [
+        -3.4,
+        2.9,
+        1.7
+      ],
+      "size": [
+        0.48,
+        0.48,
+        3.4
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "pillar right",
+      "position": [
+        3.4,
+        2.9,
+        1.7
+      ],
+      "size": [
+        0.48,
+        0.48,
+        3.4
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "lintel",
+      "position": [
+        0,
+        2.9,
+        3.25
+      ],
+      "size": [
+        7.3,
+        0.5,
+        0.33
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "wall panel left",
+      "position": [
+        -2.6,
+        4.52,
+        1.8
+      ],
+      "size": [
+        2.1,
+        0.1,
+        1.65
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "wall panel right",
+      "position": [
+        2.6,
+        4.52,
+        1.8
+      ],
+      "size": [
+        2.1,
+        0.1,
+        1.65
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "awning edge",
+      "position": [
+        0,
+        1.9,
+        2.8
+      ],
+      "size": [
+        8,
+        0.55,
+        0.15
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "bench",
+      "position": [
+        0,
+        3.3,
+        0.45
+      ],
+      "size": [
+        2.7,
+        0.55,
+        0.16
+      ],
+      "material": "wood"
+    },
+    {
+      "id": "bench foot L",
+      "position": [
+        -1,
+        3.3,
+        0.2
+      ],
+      "size": [
+        0.13,
+        0.4,
+        0.4
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "bench foot R",
+      "position": [
+        1,
+        3.3,
+        0.2
+      ],
+      "size": [
+        0.13,
+        0.4,
+        0.4
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "canopy soffit",
+      "position": [
+        0,
+        2.7,
+        3.15
+      ],
+      "size": [
+        8,
+        1.2,
+        0.17
+      ],
+      "material": "metal"
+    },
+    {
+      "id": "platform skirting",
+      "position": [
+        0,
+        3.85,
+        0.23
+      ],
+      "size": [
+        7.0,
+        0.2,
+        0.46
+      ],
+      "material": "concrete"
+    }
+  ],
+  "props": [],
+  "ambient": 0.06732,
+  "lights": [
+    {
+      "id": "side",
+      "position": [
+        -3,
+        -1.8,
+        3.5
+      ],
+      "target": [
+        0,
+        0,
+        1.1
+      ],
+      "energy": 817.8,
+      "size": 3
+    },
+    {
+      "id": "edge",
+      "position": [
+        2,
+        3,
+        3.4
+      ],
+      "target": [
+        0,
+        0,
+        1.1
+      ],
+      "energy": 244.4,
+      "size": 2.2
+    },
+    {
+      "id": "bounce",
+      "position": [
+        3,
+        -3,
+        2.2
+      ],
+      "target": [
+        0,
+        0,
+        1
+      ],
+      "energy": 35.25,
+      "size": 3.5
+    }
+  ],
+  "render_samples": 12
+}

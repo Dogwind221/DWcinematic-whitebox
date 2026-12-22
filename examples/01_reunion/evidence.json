@@ -1,0 +1,552 @@
+{
+  "R01": {
+    "motion": {
+      "type": "static",
+      "path_m": 0.0,
+      "aim_shift_m": 0.0,
+      "framing": 0.0,
+      "subject_used": [
+        0.0,
+        0.20000000298023224,
+        1.100000023841858
+      ],
+      "dists": [
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132,
+        5.5132
+      ],
+      "scale": 1.0,
+      "lens_scale": 1.0,
+      "distance_scale": 1.0,
+      "frame_lock": true,
+      "screen_shift_mm": 0.0,
+      "subject_in_frame": true,
+      "approach_monotonic": true,
+      "effective": false,
+      "focus_distance": [],
+      "collisions": {
+        "status": "clear",
+        "hits": [],
+        "method": "swept_padded_aabb",
+        "radius_m": 0.1
+      }
+    },
+    "samples": [
+      {
+        "frame": 1,
+        "image": "stills/R01_0001.png",
+        "people": {
+          "Lin": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.196,
+                0.693
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.211,
+                0.385
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.185,
+                0.358
+              ],
+              "inside": true
+            },
+            "attention": [
+              0,
+              2,
+              1.4
+            ],
+            "sit": 0.0,
+            "origin": [
+              -1.350000023841858,
+              0.0,
+              0.0
+            ]
+          },
+          "Yu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.732,
+                0.688
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.75,
+                0.377
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.711,
+                0.4
+              ],
+              "inside": true
+            },
+            "attention": [
+              0,
+              2,
+              1.3
+            ],
+            "sit": 0.0,
+            "origin": [
+              1.100000023841858,
+              0.44999998807907104,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 9,
+        "image": "stills/R01_0009.png",
+        "people": {
+          "Lin": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.275,
+                0.698
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.279,
+                0.389
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.275,
+                0.363
+              ],
+              "inside": true
+            },
+            "attention": "Yu",
+            "sit": 0.0,
+            "origin": [
+              -0.9944444298744202,
+              0.0,
+              0.0
+            ]
+          },
+          "Yu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.732,
+                0.691
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.75,
+                0.38
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.711,
+                0.403
+              ],
+              "inside": true
+            },
+            "attention": [
+              0,
+              2,
+              1.3
+            ],
+            "sit": 0.0,
+            "origin": [
+              1.100000023841858,
+              0.44999998807907104,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 18,
+        "image": "stills/R01_0018.png",
+        "people": {
+          "Lin": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.285,
+                0.694
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.292,
+                0.385
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.282,
+                0.359
+              ],
+              "inside": true
+            },
+            "attention": "Yu",
+            "sit": 0.0,
+            "origin": [
+              -0.949999988079071,
+              0.0,
+              0.0
+            ]
+          },
+          "Yu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.732,
+                0.689
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.75,
+                0.377
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.711,
+                0.4
+              ],
+              "inside": true
+            },
+            "attention": "Lin",
+            "sit": 0.0,
+            "origin": [
+              1.100000023841858,
+              0.44999998807907104,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      }
+    ]
+  },
+  "R02": {
+    "motion": {
+      "type": "dolly",
+      "path_m": 0.22,
+      "aim_shift_m": 0.0,
+      "framing": 0.0,
+      "subject_used": [
+        0.07999999821186066,
+        0.15000000596046448,
+        1.2799999713897705
+      ],
+      "dists": [
+        4.2137,
+        4.2118,
+        4.2063,
+        4.1972,
+        4.185,
+        4.17,
+        4.1527,
+        4.1338,
+        4.1138,
+        4.0935,
+        4.0736,
+        4.0547,
+        4.0374,
+        4.0224,
+        4.0102,
+        4.0011,
+        3.9956,
+        3.9937
+      ],
+      "scale": 1.055,
+      "lens_scale": 1.0,
+      "distance_scale": 1.0551,
+      "frame_lock": false,
+      "screen_shift_mm": 0.0,
+      "subject_in_frame": true,
+      "approach_monotonic": true,
+      "effective": true,
+      "focus_distance": [],
+      "collisions": {
+        "status": "clear",
+        "hits": [],
+        "method": "swept_padded_aabb",
+        "radius_m": 0.1
+      }
+    },
+    "samples": [
+      {
+        "frame": 19,
+        "image": "stills/R02_0019.png",
+        "people": {
+          "Lin": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.19,
+                0.665
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.207,
+                0.263
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.177,
+                0.211
+              ],
+              "inside": true
+            },
+            "attention": "Yu",
+            "sit": 0.0,
+            "origin": [
+              -0.949999988079071,
+              0.0,
+              0.0
+            ]
+          },
+          "Yu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.787,
+                0.66
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.811,
+                0.243
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.759,
+                0.286
+              ],
+              "inside": true
+            },
+            "attention": "Lin",
+            "sit": 0.0,
+            "origin": [
+              1.100000023841858,
+              0.44999998807907104,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 27,
+        "image": "stills/R02_0027.png",
+        "people": {
+          "Lin": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.182,
+                0.661
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.201,
+                0.25
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.169,
+                0.195
+              ],
+              "inside": true
+            },
+            "attention": "Yu",
+            "sit": 0.0,
+            "origin": [
+              -0.949999988079071,
+              0.0,
+              0.0
+            ]
+          },
+          "Yu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.793,
+                0.661
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.819,
+                0.233
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.765,
+                0.279
+              ],
+              "inside": true
+            },
+            "attention": "Lin",
+            "sit": 0.0,
+            "origin": [
+              1.100000023841858,
+              0.44999998807907104,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 36,
+        "image": "stills/R02_0036.png",
+        "people": {
+          "Lin": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.172,
+                0.665
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.192,
+                0.242
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.158,
+                0.184
+              ],
+              "inside": true
+            },
+            "attention": "Yu",
+            "sit": 0.0,
+            "origin": [
+              -0.949999988079071,
+              0.0,
+              0.0
+            ]
+          },
+          "Yu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.801,
+                0.666
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.829,
+                0.225
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.772,
+                0.273
+              ],
+              "inside": true
+            },
+            "attention": "Lin",
+            "sit": 0.0,
+            "origin": [
+              1.100000023841858,
+              0.44999998807907104,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      }
+    ]
+  }
+}
