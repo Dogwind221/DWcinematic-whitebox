@@ -2,6 +2,7 @@
 import json
 import math
 import re
+from styles import resolve
 from pathlib import Path
 
 VERSION=1
@@ -32,13 +33,18 @@ def safe_id(value):
 
 def validate(plan):
     require(plan.get('version')==VERSION,'Unsupported storyboard version')
+    require(all(isinstance(plan.get(k, ''), str) for k in ('genre', 'style', 'script')), 'Expected text for genre/style/script')
+    require(bool(plan.get('lights')), 'At least one declared light required')
+    require(bool(plan.get('shots')), 'At least one shot required')
+    plan = resolve(plan)
+    near, far = plan.get('depth_range', [.1, 15.])
+    require(0 < near < far and math.isfinite(far), 'Expected finite increasing depth range')
     fps=plan['fps']
     require(isinstance(fps,int) and 1<=fps<=60,'fps must be an integer from 1 to 60')
     require(isinstance(plan['title'],str) and plan['title'],'Title required')
     width,height=plan['resolution']
     require(all(isinstance(v,int) and 64<=v<=4096 and v%2==0 for v in (width,height)),'resolution must be even 64–4096')
     shots=plan['shots']
-    require(bool(shots),'At least one shot required')
     ids=set()
     current=1
     for shot in shots:
@@ -50,7 +56,7 @@ def validate(plan):
         for field in ['loc','aim']:
             require(len(shot[field])==2,field+' needs two points')
             for v in shot[field]: xyz(v,field)
-        require(shot['lens']>0,'Positive lens required')
+        require(math.isfinite(shot['lens']) and shot['lens']>0,'Positive lens required')
         require(bool(shot['intent']) and bool(shot['subjects']),'Shot intent and subjects required')
     end=current-1
     actors=plan['actors']
@@ -66,6 +72,9 @@ def validate(plan):
             require(0<=k.get('sit',0)<=1,'sit must be 0–1')
         for event in actor.get('attention',[]):
             interval(event,1,end,'attention')
+            require(0 <= event.get('max_angle', 20) <= 180 and event.get('turn_frames', 0) >= 0, 'Invalid attention angles or duration')
+            require(isinstance(event.get('allow_occlusion', False), bool), 'Invalid allow_occlusion')
+            require('target' in event, 'Attention target required')
             for field in ('target','from'):
                 if field not in event: continue
                 target=event[field]
@@ -93,13 +102,20 @@ def validate(plan):
             frames=set(range(event['start'],event['end']+1))
             require(not frames & seen,'Conflicting prop owners')
             seen.update(frames)
-    require(bool(plan.get('lights')),'At least one declared light required')
     for light in plan.get('lights',[]):
         xyz(light['position'],'light position')
         xyz(light['target'],'light target')
         require(light['energy']>=0 and light.get('size',3)>0,'Invalid light')
     for shot in shots:
         require(set(shot['subjects'])<=names,'Unknown shot actor')
+        require(isinstance(shot.get('axis_reset', False), bool), 'Invalid axis_reset')
+        require(len(set(shot['subjects'])) == len(shot['subjects']), 'Duplicate shot subjects')
+        if 'axis' in shot:
+            pair = shot['axis']
+            require(isinstance(pair, list) and len(pair) == 2 and len(set(pair)) == 2 and set(pair) <= names, 'Invalid axis')
+        require(0 <= shot.get('safe_margin', 0) < .5, 'Invalid safe margin')
+        points = shot.get('framing_points', ['head'])
+        require(bool(points) and set(points) <= {'head','chest','hip','hand_L','hand_R','foot_L','foot_R'}, 'Invalid framing landmarks')
         for frame in shot.get('key_frames',[]):
             require(isinstance(frame,int) and shot['start']<=frame<=shot['end'],'Shot sample outside shot')
         for check in shot.get('checks',[]):

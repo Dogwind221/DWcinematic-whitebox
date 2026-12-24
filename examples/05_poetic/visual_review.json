@@ -3,14 +3,6 @@
   "shots": [
     {
       "id": "L01",
-      "scores": {
-        "story": 76,
-        "composition": 77,
-        "performance": 71,
-        "lighting": 70,
-        "motion": 81,
-        "editing": 72
-      },
       "evidence": [
         "帧1、6、12、17、18：先站在椅前，逐步后移并坐下，两把椅子关系明确。"
       ],
@@ -20,14 +12,6 @@
     },
     {
       "id": "L02",
-      "scores": {
-        "story": 76,
-        "composition": 79,
-        "performance": 66,
-        "lighting": 71,
-        "motion": 80,
-        "editing": 73
-      },
       "evidence": [
         "帧19、22、28、33、36：回望另一侧，空椅仍可见；微量滑动变焦表现停留。"
       ],

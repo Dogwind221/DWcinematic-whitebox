@@ -3,14 +3,6 @@
   "shots": [
     {
       "id": "A01",
-      "scores": {
-        "story": 78,
-        "composition": 76,
-        "performance": 69,
-        "lighting": 67,
-        "motion": 82,
-        "editing": 75
-      },
       "evidence": [
         "帧1、6、12、16：人物沿确定路线移动，侧跟机位保持相对关系。"
       ],
@@ -20,14 +12,6 @@
     },
     {
       "id": "A02",
-      "scores": {
-        "story": 82,
-        "composition": 74,
-        "performance": 72,
-        "lighting": 69,
-        "motion": 83,
-        "editing": 76
-      },
       "evidence": [
         "帧17、22、28、33、36：步伐停止并伸手接触，入口边界保持。"
       ],

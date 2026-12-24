@@ -1,4 +1,4 @@
-"""Cross-agent execution and scoring loop. Run from ordinary Python.
+"""Cross-agent execution and technical review loop. Run from ordinary Python.
 
 Keeps all revisions in separate directories. No Blender installation or
 external publishing is attempted by the command.
@@ -16,10 +16,7 @@ ROOT=Path(__file__).resolve().parent
 def write(path,data):
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
 
-def average(report):
-    return sum(s['weighted_score']*s['weight_coverage']/100 for s in report['shots'])/len(report['shots'])
-
-def run(plan_path,out,blender,ffmpeg,max_revisions,engine,threads):
+def run(plan_path,out,blender,ffmpeg,max_revisions,engine,threads,stills_only=False):
     plan=load(plan_path)
     out.mkdir(parents=True,exist_ok=True)
     if any(out.iterdir()):
@@ -35,26 +32,33 @@ def run(plan_path,out,blender,ffmpeg,max_revisions,engine,threads):
                         '--engine',engine,'--mode','stills'],check=True)
         evidence=json.loads((folder/'evidence.json').read_text(encoding='utf-8'))
         report=evaluate(plan,evidence,folder)
-        write(folder/'score.json',report)
-        score=average(report)
-        history.append({'revision':folder.name,'automatic_score':round(score,2),
+        write(folder/'technical.json',report)
+        geometry=json.loads((folder/'geometry.json').read_text(encoding='utf8'))['counts']
+        failures=sum(len(s['issues']) for s in report['shots'])
+        quality=(-sum(geometry.values()),-failures)
+        history.append({'revision':folder.name,'status':report['status'],'issue_count':failures,'geometry':geometry,
                         'requires_visual_review':True})
-        if best is None or score>best[0]:
-            best=(score,folder,plan)
+        if best is None or quality>best[0]:
+            best=(quality,folder,plan,geometry,report['status'])
         else:
             break
         updated=revise(plan,report)
         if updated==plan: break
         plan=updated
-    _,folder,chosen=best
+    _,folder,chosen,counts,status=best
+    result=dict(selected=folder.name, status=status, geometry=counts, history=history,
+                rework_count=len(history)-1, requires_visual_review=True)
+    write(out/'run.json',result)
+    if stills_only:
+        return result
     subprocess.run([blender,'-b','--factory-startup','-t',str(threads),'--python-exit-code','1',
                     '--python',str(ROOT/'blender_execute.py'),'--',str(folder/'storyboard.json'),str(folder),
                     '--engine',engine,'--mode','animation'],check=True)
     subprocess.run([ffmpeg,'-y','-v','error','-framerate',str(chosen['fps']),
                     '-i',str(folder/'frames'/'%04d.png'),'-c:v','libx264','-pix_fmt','yuv420p',
                     str(folder/'preview.mp4')],check=True)
-    write(out/'run.json',{'selected':folder.name,'history':history,'requires_visual_review':True})
     print(folder)
+    return result
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

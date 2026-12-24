@@ -11,3 +11,9 @@ Thumbs.db
 # Original reproducible examples
 !examples/*/scene.blend
 !examples/*/preview.mp4
+
+!examples/under-eaves/control.mp4
+!examples/under-eaves/comparison.mp4
+
+# Local blind review key and responses
+/private-review/

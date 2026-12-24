@@ -1,0 +1,24 @@
+name: Whitebox regression
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify both skill copies
+        run: python -B scripts/sync_skill_layout.py --check
+      - name: Install image reader for fixture checks
+        run: python -m pip install "Pillow>=10,<13"
+      - run: python -B agents/regression.py --output reports
+      - run: python -B -m unittest discover -s tests
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: whitebox-geometry
+          path: reports/regression.json

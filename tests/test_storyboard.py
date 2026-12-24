@@ -8,7 +8,7 @@ from demo_cases import generate
 from performance import state_at, bend_joint
 from camera_motion import Vector
 from storyboard import validate
-from shot_score import revise, combine_visual, WEIGHTS
+from shot_score import revise, attach_notes
 
 
 class PerformanceTests(unittest.TestCase):
@@ -61,7 +61,6 @@ class PerformanceTests(unittest.TestCase):
             validate(plan)
 
     def test_scoring_and_revise(self):
-        self.assertEqual(sum(WEIGHTS.values()), 100)
         plan = self.plans['03_ensemble']
         rec = {'type':'contact', 'shot':'G02', 'frame':22, 'actors':['A','B'],
                'sides':['R','L'], 'target':[0,-.148,1.177], 'gap':.393, 'allow_step':True}
@@ -73,11 +72,13 @@ class PerformanceTests(unittest.TestCase):
         rec['allow_step'] = False
         self.assertNotIn('path', revise(plan, report)['actors'][0])
 
-    def test_visual_score(self):
-        report = {'shots':[{'id':'s','scores':{k:90 for k in WEIGHTS}}]}
-        review = {'shots':[{'id':'s','scores':{k:70 for k in WEIGHTS},
-                           'evidence':['rendered frame'], 'issues':[]}]}
-        self.assertEqual(combine_visual(report, review)['shots'][0]['combined_score'], 80)
+    def test_notes_do_not_override_technical_failure(self):
+        report = {'shots':[{'id':'s','status':'fail'}]}
+        review = {'shots':[{'id':'s','evidence':['rendered frame'], 'issues':[]}]}
+        row = attach_notes(report, review)['shots'][0]
+        self.assertEqual(row['status'], 'fail')
+        self.assertIn('observations',row)
+        self.assertNotIn('observations', report['shots'][0])
 
 
 if __name__ == '__main__':

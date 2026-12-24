@@ -1,0 +1,146 @@
+{
+  "title": "檐下重逢",
+  "status": "pass",
+  "shots": [
+    {
+      "id": "R1",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 6,
+        "expected_heads": 6,
+        "duration_s": 1.778
+      },
+      "image_statistics": [
+        {
+          "mean": 79.91,
+          "contrast": 54.11,
+          "clipped": 0.0237
+        },
+        {
+          "mean": 80.74,
+          "contrast": 53.98,
+          "clipped": 0.021
+        },
+        {
+          "mean": 81.91,
+          "contrast": 54.29,
+          "clipped": 0.0205
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "Lin",
+            "target": "Yu",
+            "frame": 32
+          },
+          "pass": true,
+          "measured": {
+            "target": "Yu",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "action_status": "pass"
+    },
+    {
+      "id": "R2",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 3,
+        "expected_heads": 3,
+        "duration_s": 1.722
+      },
+      "image_statistics": [
+        {
+          "mean": 95.24,
+          "contrast": 52.97,
+          "clipped": 0.0001
+        },
+        {
+          "mean": 94.35,
+          "contrast": 52.81,
+          "clipped": 0.0001
+        },
+        {
+          "mean": 99.75,
+          "contrast": 54.91,
+          "clipped": 0.0001
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "Yu",
+            "target": "Lin",
+            "frame": 63
+          },
+          "pass": true,
+          "measured": {
+            "target": "Lin",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "action_status": "pass"
+    },
+    {
+      "id": "R3",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 6,
+        "expected_heads": 6,
+        "duration_s": 1.5
+      },
+      "image_statistics": [
+        {
+          "mean": 102.37,
+          "contrast": 58.27,
+          "clipped": 0.0034
+        },
+        {
+          "mean": 105.46,
+          "contrast": 56.75,
+          "clipped": 0.0025
+        },
+        {
+          "mean": 108.78,
+          "contrast": 55.07,
+          "clipped": 0.0027
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "Lin",
+            "target": "Yu",
+            "frame": 90
+          },
+          "pass": true,
+          "measured": {
+            "target": "Yu",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "action_status": "pass"
+    }
+  ],
+  "requires_visual_review": true,
+  "scope": "Geometry and sampled technical conditions only. Undeclared gestures are not tested."
+}

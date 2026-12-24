@@ -323,7 +323,7 @@ def _segment_box(a, b, low, high):
     return enter
 
 
-def check_collisions(sub, obstacles=None, radius=0.1):
+def check_collisions(sub, obstacles=None, radius=0.1, all_segments=False):
     """Swept camera-centre vs padded world AABBs (conservative approximation)."""
     if obstacles is None:
         obstacles = sub.get('obstacles')
@@ -364,7 +364,8 @@ def check_collisions(sub, obstacles=None, radius=0.1):
             hit = _segment_box(a, b, low-padding, high+padding)
             if hit is not None:
                 hits.append({'obstacle': obstacle.get('id'), 'frame_interval': [f0, f1]})
-                break
+                if not all_segments:
+                    break
     return {'status': 'collision' if hits else 'clear', 'hits': hits,
             'method': 'swept_padded_aabb', 'radius_m': radius}
 

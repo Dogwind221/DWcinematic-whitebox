@@ -1,0 +1,110 @@
+{
+  "title": "隔门",
+  "status": "pass",
+  "shots": [
+    {
+      "id": "S01",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 4,
+        "expected_heads": 4,
+        "duration_s": 1.5
+      },
+      "image_statistics": [
+        {
+          "mean": 164.73,
+          "contrast": 28.33,
+          "clipped": 0.0
+        },
+        {
+          "mean": 164.65,
+          "contrast": 28.45,
+          "clipped": 0.0
+        },
+        {
+          "mean": 164.58,
+          "contrast": 28.54,
+          "clipped": 0.0
+        },
+        {
+          "mean": 164.56,
+          "contrast": 28.6,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "Xu",
+            "target": "Gate",
+            "frame": 16
+          },
+          "pass": true,
+          "measured": {
+            "target": "Gate",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "action_status": "pass"
+    },
+    {
+      "id": "S02",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 8,
+        "expected_heads": 8,
+        "duration_s": 1.5
+      },
+      "image_statistics": [
+        {
+          "mean": 158.46,
+          "contrast": 29.75,
+          "clipped": 0.0
+        },
+        {
+          "mean": 158.0,
+          "contrast": 29.89,
+          "clipped": 0.0
+        },
+        {
+          "mean": 157.97,
+          "contrast": 29.94,
+          "clipped": 0.0
+        },
+        {
+          "mean": 157.97,
+          "contrast": 29.94,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "Gate",
+            "target": "Xu",
+            "frame": 30
+          },
+          "pass": true,
+          "measured": {
+            "target": "Xu",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "action_status": "pass"
+    }
+  ],
+  "requires_visual_review": true,
+  "scope": "Geometry and sampled technical conditions only. Undeclared gestures are not tested."
+}

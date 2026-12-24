@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Local, explainable shot-reference search. No network or model dependencies."""
 import argparse
-from collections import Counter
+from styles import choose, PRESETS
 import json
 from pathlib import Path
 import re
@@ -52,7 +52,9 @@ FACETS = {
     },
 }
 BASELINE = ('fanhua-case.md', 'fanhua-dongkente.md')
-METADATA = {'film-study-routing.md', 'film-study-source-index.md', 'mood-source-index.md', 'performance-and-blocking.md', 'storyboard-execution.md'}
+# The full source note remains addressable through composition-hierarchy.
+ARCHIVED = {'composition-elements.md'}
+METADATA = ARCHIVED | {'film-study-routing.md', 'film-study-source-index.md', 'mood-source-index.md', 'performance-and-blocking.md', 'storyboard-execution.md'}
 GENERAL = {'mood-routing.md', 'director-routing.md', 'camera-movement-design.md',
            'story-to-camera.md', 'cinematography-intent.md', 'composition-elements.md',
            'composition-hierarchy.md', 'motivated-camera.md', 'film-aesthetics-series.md'}
@@ -96,7 +98,13 @@ def tokens(text):
     return set(ascii_words + [s[i:i+2] for s in chinese for i in range(len(s)-1)])
 
 
-def load_index(root=ROOT):
+def paragraphs(body):
+    lines = (line.strip() for line in body.splitlines() if line.strip() and not line.startswith('#'))
+    return [s for s in lines if not re.match(r'^(时间码|来源|证据边界|抽样范围|覆盖)', s)]
+
+
+def build_index(root=ROOT):
+    # Only maintenance commands scan the corpus. Query time uses the bundled catalogue.
     refs = root / 'references'
     routing = (refs / 'film-study-routing.md').read_text(encoding='utf-8-sig')
     routes = {}
@@ -109,21 +117,16 @@ def load_index(root=ROOT):
         match = re.search(r'\]\(([^/)]+\.md)\)', fields[1])
         if match:
             routes.setdefault(match[1], []).append((fields[0], fields[2]))
-    skill = (root / 'SKILL.md').read_text(encoding='utf-8-sig')
     records = []
     for file in sorted(refs.glob('*.md')):
         body = file.read_text(encoding='utf-8-sig')
         title = TITLE.search(body)
-        # The first two meaningful paragraphs are especially important for compact
-        # film references with no explicit routing-table row.
-        paragraphs = [s.strip() for s in body.splitlines() if s.strip() and not s.startswith('#')]
-        actionable = [s for s in paragraphs if not re.match(r'^(时间码|来源|证据边界|抽样范围|覆盖)', s)]
-        linked = [s for s in skill.splitlines() if f'(references/{file.name})' in s]
+        actionable = paragraphs(body)
         route = routes.get(file.name, [])
         heading = clean(title.group(1) if title else file.stem)
         priority = clean(' '.join([heading] +
                                   [x[0] for x in route] + actionable[:2]))
-        secondary = clean(' '.join([x[1] for x in route] + actionable[2:] + linked))
+        secondary = clean(' '.join([x[1] for x in route] + actionable[2:]))
         tags = {}
         for dimension, concepts in FACETS.items():
             for term, aliases in concepts.items():
@@ -135,26 +138,34 @@ def load_index(root=ROOT):
                 elif aliases_in(secondary, aliases):
                     tags[(dimension, term)] = 1
         records.append({'reference': file.name, 'title': title.group(1) if title else file.stem,
-                        'routes': route, 'paragraphs': actionable, 'priority': priority,
-                        'tags': tags, 'metadata': file.name in METADATA})
+                        'routes': route, 'terms': sorted(tokens(priority)),
+                        'tags': [[dim, term, value] for (dim, term), value in tags.items()], 'metadata': file.name in METADATA})
+    return records
+
+
+def load_index(root=ROOT):
+    records = json.loads((root/'agents/shot_index.json').read_text(encoding='utf8'))
+    for doc in records:
+        doc['tags'] = {(dim, term): weight for dim, term, weight in doc['tags']}
     return records
 
 
 def search(query='', emotion='', relationship='', space='', rhythm='', narrative='',
-           limit=5, root=ROOT):
+           limit=5, root=ROOT, genre='', style='auto'):
     if not 1 <= limit <= 20:
         raise ValueError('limit must be between 1 and 20')
     fields = dict(emotion=emotion, relationship=relationship, space=space, rhythm=rhythm, narrative=narrative)
     requested = {(dim, term) for dim in FACETS for term in detect(fields[dim] or query, dim, bool(fields[dim]))}
     lexical_query = re.sub(r'(没能|未能|没有|无法|未曾)重逢|心里(?:像|在|仿佛)?下雨', '', query)
     words = tokens(' '.join([lexical_query] + list(fields.values())))
+    selected = choose(style, genre, ' '.join([query] + list(fields.values())))
     records = load_index(root)
     candidates = []
     for doc in records:
         if doc['metadata'] or doc['reference'] in BASELINE:
             continue
         matched = requested.intersection(doc['tags'])
-        lexical = len(words.intersection(tokens(doc['priority'])))
+        lexical = len(words.intersection(doc['terms']))
         # Weak, incidental full-text hits are only supporting evidence.
         primary = {key for key in matched if doc['tags'][key] >= 3}
         if (requested and not primary) or (not requested and lexical < 2):
@@ -179,7 +190,7 @@ def search(query='', emotion='', relationship='', space='', rhythm='', narrative
         for demand, method in doc['routes']:
             if relevance(demand):
                 evidence.append((relevance(demand), '剧情路由', f'{demand}：{method}'))
-        for paragraph in doc['paragraphs']:
+        for paragraph in paragraphs((root/'references'/doc['reference']).read_text(encoding='utf-8-sig')):
             weight = relevance(paragraph)
             if weight:
                 evidence.append((weight, '参考正文', paragraph))
@@ -193,7 +204,9 @@ def search(query='', emotion='', relationship='', space='', rhythm='', narrative
                          for _, kind, line in evidence[:2]],
         })
     return {'indexed_count': len(records), 'searchable_count': sum(not d['metadata'] for d in records),
-            'default_style': [f'references/{file}' for file in BASELINE],
+            'style': selected,
+            'default_style': [f'references/{file}' for file in BASELINE] if selected == 'fanhua'
+                             else ['references/' + PRESETS[selected][3] + '.md'],
             'detected_facets': {dim: sorted(term for d, term in requested if d == dim) for dim in FACETS},
             'results': chosen,
             'uncovered_facets': [f'{dim}:{term}' for dim, term in sorted(requested-covered)],
@@ -207,7 +220,16 @@ def main():
         parser.add_argument(f'--{dim}', default='')
     parser.add_argument('--limit', type=int, default=5)
     parser.add_argument('--input', type=Path, help='UTF-8 JSON object with query and optional facet fields')
+    parser.add_argument('--style', default='auto')
+    parser.add_argument('--genre', default='')
+    parser.add_argument('--reindex', action='store_true')
     args = vars(parser.parse_args())
+    if args.pop('reindex'):
+        records = build_index()
+        (ROOT/'agents/shot_index.json').write_text(
+            json.dumps(records, ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf8')
+        print(f'Indexed {len(records)} documents')
+        return
     input_file = args.pop('input')
     if input_file:
         args.update(json.loads(input_file.read_text(encoding='utf-8-sig')))

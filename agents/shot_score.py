@@ -1,4 +1,4 @@
-"""Image + storyboard evidence scoring, with bounded correction proposals."""
+"""Technical checks on rendered samples, with bounded correction proposals."""
 import argparse
 import copy
 import json
@@ -6,9 +6,9 @@ import math
 from pathlib import Path
 import statistics
 from storyboard import load
+from geometry_qa import inspect
 from performance import state_at, target_point
 
-WEIGHTS={'story':25,'composition':20,'performance':20,'lighting':15,'motion':10,'editing':10}
 
 def image_stats(path):
     from PIL import Image, ImageStat
@@ -23,11 +23,18 @@ def image_stats(path):
 
 def evaluate(plan,evidence,folder):
     output=[]
+    geometry=inspect(plan)
     for shot in plan['shots']:
         ident=shot['id']
         data=evidence[ident]
         samples=data['samples']
-        metrics={k:100. for k in WEIGHTS}
+        expected={shot['start'],shot['end'],(shot['start']+shot['end'])//2,
+                  *shot.get('key_frames',[]),*(c['frame'] for c in shot.get('checks',[]))}
+        if not samples or not expected.issubset({s['frame'] for s in samples}):
+            raise ValueError(f'{ident}: missing required sample frames')
+        if any(set(sample['people']) != set(shot['subjects']) for sample in samples):
+            raise ValueError(f'{ident}: missing or unexpected subjects')
+        faults=[i for i in geometry['issues'] if i['shot']==ident]
         issues=[]
         changes=[]
         people=[p for sample in samples for p in sample['people'].values()]
@@ -35,11 +42,10 @@ def evaluate(plan,evidence,folder):
         if not heads: raise ValueError('No subject evidence')
         visible=sum(h['visible'] for h in heads)/len(heads)
         centered=sum(h['inside'] and .12<=h['screen'][0]<=.88 and .13<=h['screen'][1]<=.88 for h in heads)/len(heads)
-        metrics['story']=100*visible
-        metrics['composition']=round(60*visible+40*centered,2)
         if visible < 1:
             issues.append('Some declared subject heads are occluded or outside camera view')
-        if centered < 1:
+        needs_wider = any(i['kind']=='out_of_frame' for i in faults)
+        if centered < 1 or needs_wider:
             issues.append('Subject heads approach the image boundary')
             changes.append({'type':'widen','shot':ident,'factor':.85})
         # Required gestures are explicit semantic checks; absent checks leave
@@ -85,14 +91,14 @@ def evaluate(plan,evidence,folder):
                 if not evidence_visible:
                     issues.append('Contact region is not visible in the required frame')
             results.append({'check':check,'pass':success and evidence_visible is not False,'measured':value,'visible_in_evidence':evidence_visible})
-        metrics['performance']=round(65*visible+35*sum(c['pass'] for c in results)/len(results),2) if results else None
         for result in results:
             if not result['pass']: issues.append('Performance check failed: '+result['check']['type'])
         stats=[image_stats(folder/s['image'].replace(chr(92),'/')) for s in samples]
         contrast=statistics.mean(i['contrast'] for i in stats)
         brightness=statistics.mean(i['mean'] for i in stats)
         clipped=statistics.mean(i['clipped'] for i in stats)
-        metrics['lighting']=round(max(0,100-max(0,26-contrast)*2-max(0,55-brightness)-max(0,brightness-195)-clipped*100),2)
+        if clipped > .08:
+            issues.append('More than 8 percent near black or white')
         if contrast < 26:
             issues.append('Low grayscale separation')
             changes.append({'type':'contrast','shot':ident})
@@ -100,23 +106,27 @@ def evaluate(plan,evidence,folder):
             issues.append('Image luminance outside broad preview range')
             changes.append({'type':'exposure','shot':ident,'factor':1.25 if brightness<55 else .8})
         report=data['motion']
+        if report['collisions']['status']=='not_checked':
+            issues.append('Missing collision evidence')
         if report['collisions']['status']=='collision':
-            metrics['motion']=0;issues.append('Camera intersects declared obstacle')
+            issues.append('Camera intersects declared obstacle')
         elif not report['subject_in_frame']:
-            metrics['motion']=60;issues.append('Camera subject point leaves the field')
+            issues.append('Camera subject point leaves the field')
         elif shot.get('move',{}).get('type','static')!='static' and not report['effective']:
-            metrics['motion']=50;issues.append('Declared camera motion is ineffective')
+            issues.append('Declared camera motion is ineffective')
         duration=(shot['end']-shot['start']+1)/plan['fps']
-        metrics['editing']=100 if duration>=.65 else 60
         if duration<.65: issues.append('Very brief shot: playback review needed')
-        weighted=sum(WEIGHTS[k]*v/100 for k,v in metrics.items() if v is not None)
-        available=sum(WEIGHTS[k] for k,v in metrics.items() if v is not None)
-        output.append({'id':ident,'scores':metrics,'weighted_score':round(weighted/available*100,2),
-                       'weight_coverage':available,'issues':issues,'recommendations':changes,
-                       'image_statistics':stats,'performance_checks':results,
-                       'requires_visual_review':True})
-    return {'title':plan['title'],'weights':WEIGHTS,'shots':output,
-            'note':'Automated scores are measurable proxies. An AI/human visual review of rendered images and playback must evaluate narrative meaning, actual pose quality, contrast, movement and edit rhythm.'}
+        issues.extend(i['kind']+': '+i['subject'] for i in faults)
+        output.append(dict(id=ident, status='fail' if issues else 'pass', issues=issues,
+                           geometry=faults, recommendations=changes,
+                           measurements=dict(visible_heads=sum(h['visible'] for h in heads),
+                                             expected_heads=len(heads),duration_s=round(duration,3)),
+                           image_statistics=stats,performance_checks=results,
+                           action_status=('not_checked' if not results else
+                                          'pass' if all(r['pass'] for r in results) else 'fail')))
+    return dict(title=plan['title'],status='fail' if any(r['issues'] for r in output) else 'pass',
+                shots=output,requires_visual_review=True,
+                scope='Geometry and sampled technical conditions only. Undeclared gestures are not tested.')
 
 
 def revise(plan,report):
@@ -166,21 +176,17 @@ def revise(plan,report):
     return revised
 
 
-def combine_visual(report,visual):
-    """Combine an AI visual review with objective measurements using the requested weights."""
+def attach_notes(report, visual):
+    """Attach observations without changing technical results."""
     output=copy.deepcopy(report)
     reviews={r['id']:r for r in visual['shots']}
+    if set(reviews)!={r['id'] for r in output['shots']} or len(reviews)!=len(visual['shots']):
+        raise ValueError('Review shot IDs must match the storyboard')
     for row in output['shots']:
         review=reviews[row['id']]
-        values=review['scores']
-        if set(values)!=set(WEIGHTS) or any(not isinstance(n,(int,float)) or not 0<=n<=100 for n in values.values()):
-            raise ValueError('Visual review requires all six 0–100 scores')
         if not review.get('evidence') or 'issues' not in review:
-            raise ValueError('Visual review must record observed evidence and issues')
-        row['visual_review']=review
-        row['combined_scores']={k:round((row['scores'][k]+values[k])/2,2) if row['scores'][k] is not None else values[k] for k in WEIGHTS}
-        row['combined_score']=round(sum(WEIGHTS[k]*v/100 for k,v in row['combined_scores'].items()),2)
-        row['requires_visual_review']=False
+            raise ValueError('Record observations and issues')
+        row['observations']={key:review[key] for key in ('evidence','issues')}
     return output
 
 
@@ -193,12 +199,13 @@ def main():
     evidence=json.loads((folder/'evidence.json').read_text(encoding='utf-8'))
     report=evaluate(p,evidence,folder)
     if args.visual:
-        report=combine_visual(report,json.loads(args.visual.read_text(encoding='utf-8')))
-    (folder/'score.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+        report=attach_notes(report,json.loads(args.visual.read_text(encoding='utf-8')))
+    (folder/'technical.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     if args.revise:
         args.revise.write_text(json.dumps(revise(p,report),ensure_ascii=False,indent=2),encoding='utf-8')
-    print(json.dumps([{'id':r['id'],'score':r['weighted_score'],'coverage':r['weight_coverage'],'issues':r['issues']} for r in report['shots']],ensure_ascii=False))
+    print(json.dumps([{'id':r['id'],'status':r['status'],'issues':r['issues']} for r in report['shots']],ensure_ascii=False))
+    return int(report['status'] != 'pass')
 
 
 if __name__=='__main__':
-    main()
+    raise SystemExit(main())

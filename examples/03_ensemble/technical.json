@@ -1,0 +1,130 @@
+{
+  "title": "第三份意见",
+  "status": "pass",
+  "shots": [
+    {
+      "id": "G01",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 12,
+        "expected_heads": 12,
+        "duration_s": 1.5
+      },
+      "image_statistics": [
+        {
+          "mean": 173.07,
+          "contrast": 31.56,
+          "clipped": 0.0
+        },
+        {
+          "mean": 172.93,
+          "contrast": 31.52,
+          "clipped": 0.0
+        },
+        {
+          "mean": 173.16,
+          "contrast": 31.39,
+          "clipped": 0.0
+        },
+        {
+          "mean": 172.95,
+          "contrast": 31.11,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "C",
+            "target": "A",
+            "frame": 12
+          },
+          "pass": true,
+          "measured": {
+            "target": "A",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "action_status": "pass"
+    },
+    {
+      "id": "G02",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 15,
+        "expected_heads": 15,
+        "duration_s": 1.5
+      },
+      "image_statistics": [
+        {
+          "mean": 180.33,
+          "contrast": 26.15,
+          "clipped": 0.0
+        },
+        {
+          "mean": 180.56,
+          "contrast": 26.0,
+          "clipped": 0.0
+        },
+        {
+          "mean": 180.58,
+          "contrast": 25.98,
+          "clipped": 0.0
+        },
+        {
+          "mean": 180.59,
+          "contrast": 25.97,
+          "clipped": 0.0
+        },
+        {
+          "mean": 179.91,
+          "contrast": 27.33,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "hand_contact",
+            "actor": "A",
+            "hand": "R",
+            "other": "B",
+            "other_hand": "L",
+            "frame": 22,
+            "tolerance": 0.12,
+            "allow_step": true
+          },
+          "pass": true,
+          "measured": 0.0,
+          "visible_in_evidence": true
+        },
+        {
+          "check": {
+            "type": "attention",
+            "actor": "B",
+            "target": "C",
+            "frame": 28
+          },
+          "pass": true,
+          "measured": {
+            "target": "C",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "action_status": "pass"
+    }
+  ],
+  "requires_visual_review": true,
+  "scope": "Geometry and sampled technical conditions only. Undeclared gestures are not tested."
+}

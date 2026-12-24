@@ -475,6 +475,79 @@
         "prop_positions": {}
       },
       {
+        "frame": 30,
+        "image": "stills/R02_0030.png",
+        "people": {
+          "Lin": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.177,
+                0.662
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.197,
+                0.245
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.164,
+                0.189
+              ],
+              "inside": true
+            },
+            "attention": "Yu",
+            "sit": 0.0,
+            "origin": [
+              -0.949999988079071,
+              0.0,
+              0.0
+            ]
+          },
+          "Yu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.797,
+                0.663
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.824,
+                0.229
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.768,
+                0.276
+              ],
+              "inside": true
+            },
+            "attention": "Lin",
+            "sit": 0.0,
+            "origin": [
+              1.100000023841858,
+              0.44999998807907104,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
         "frame": 36,
         "image": "stills/R02_0036.png",
         "people": {

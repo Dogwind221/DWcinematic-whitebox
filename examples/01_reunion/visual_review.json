@@ -3,14 +3,6 @@
   "shots": [
     {
       "id": "R01",
-      "scores": {
-        "story": 77,
-        "composition": 74,
-        "performance": 68,
-        "lighting": 66,
-        "motion": 84,
-        "editing": 73
-      },
       "evidence": [
         "帧1、6、12、18：两人由进入、停步到相认；间距变化可见，头部反应较小。"
       ],
@@ -20,14 +12,6 @@
     },
     {
       "id": "R02",
-      "scores": {
-        "story": 75,
-        "composition": 77,
-        "performance": 64,
-        "lighting": 69,
-        "motion": 83,
-        "editing": 69
-      },
       "evidence": [
         "帧19、22、28、36：两人留在原位，轻推保持距离及空处；修复初版画框边缘。"
       ],

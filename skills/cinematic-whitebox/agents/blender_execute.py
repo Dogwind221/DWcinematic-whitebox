@@ -15,6 +15,7 @@ from bpy_extras.object_utils import world_to_camera_view
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from storyboard import load
+from geometry_qa import inspect, obstacles
 from performance import state_at
 from camera_motion import bake_camera
 
@@ -206,13 +207,11 @@ def setup(plan,engine):
             obj=props[name];obj.location=position;obj.keyframe_insert('location',frame=frame)
     add_lights(plan)
     cameras={}
-    obstacles=[{'id':a['id'],'min':[p-s/2 for p,s in zip(a['position'],a['size'])],
-                'max':[p+s/2 for p,s in zip(a['position'],a['size'])]}
-               for a in plan.get('assets',[]) if a.get('collision',True)]
+    boxes = obstacles(plan)
     motion={}
     for shot in plan['shots']:
         spec=dict(shot)
-        spec['obstacles']=obstacles
+        spec['obstacles']=boxes
         spec['sensor_size']=[36,36*plan['resolution'][1]/plan['resolution'][0]]
         data=bpy.data.cameras.new(shot['id']);data.sensor_width=36;data.sensor_fit='HORIZONTAL'
         data.clip_start=.04
@@ -253,7 +252,8 @@ def capture_evidence(plan,scene,actors,cameras,motion,out,render):
             people={}
             for name in shot['subjects']:
                 p=poses[name]
-                own={o.name for o in actors[name].values()}
+                own={child.name for part in actors[name].values()
+                     for child in (part, *part.children_recursive)}
                 people[name]={'head':visible(scene,camera,p['head'],own),
                               'L':visible(scene,camera,p['hand_L'],own),
                               'R':visible(scene,camera,p['hand_R'],own),
@@ -273,16 +273,22 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('plan');parser.add_argument('output')
     parser.add_argument('--engine',default='CYCLES',choices=['CYCLES','BLENDER_EEVEE'])
-    parser.add_argument('--mode',choices=['stills','animation','both','build'],default='both')
+    parser.add_argument('--mode',choices=['stills','animation','both','build','conditioning'],default='both')
     args=parser.parse_args(sys.argv[sys.argv.index('--')+1:])
     plan=load(args.plan)
     out=Path(args.output).resolve();out.mkdir(exist_ok=True,parents=True)
     (out/'stills').mkdir(exist_ok=True)
+    qa = inspect(plan)
+    (out/'geometry.json').write_text(json.dumps(qa, ensure_ascii=False, indent=2), encoding='utf8')
     scene,actors,cameras,motion=setup(plan,args.engine)
     scene.frame_set(1)
     scene.camera=cameras[plan['shots'][0]['id']]
     scene.render.filepath='//frames/'
     bpy.ops.wm.save_as_mainfile(filepath=str(out/'scene.blend'))
+    if args.mode == 'conditioning':
+        from conditioning import export
+        export(scene, cameras, plan, out/'conditioning')
+        return
     evidence=capture_evidence(plan,scene,actors,cameras,motion,out,args.mode in ('stills','both'))
     (out/'evidence.json').write_text(json.dumps(evidence,ensure_ascii=False,indent=2),encoding='utf-8')
     if args.mode in ('animation','both'):

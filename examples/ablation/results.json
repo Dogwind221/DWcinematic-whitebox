@@ -1,0 +1,82 @@
+{
+  "unique_references": 25,
+  "candidates": {
+    "01_reunion": [
+      "references/three-person-address-and-empty-room-coda.md",
+      "references/grandmaster-action-memory.md",
+      "references/last-letter-encounter.md",
+      "references/king-of-comedy-reveal.md",
+      "references/borrowed-space-and-parallel-routines.md",
+      "references/weather-depth-and-shared-shelter.md"
+    ],
+    "02_suspense": [
+      "references/parasite-space.md",
+      "references/old-beijing-limited-view-rain-threshold-hidden-space.md",
+      "references/search-route-tool-and-exit-gates.md",
+      "references/revisited-anchors-and-moving-occlusion.md",
+      "references/camel-livelihood-care-night-space-and-isolation.md"
+    ],
+    "03_ensemble": [
+      "references/ensemble-depth-and-held-reactions.md",
+      "references/youth-relationships-and-testimony.md",
+      "references/forrest-gump-telling-actions.md",
+      "references/witnessed-handoff-and-first-duty.md",
+      "references/kung-fu-ensemble.md",
+      "references/titanic-memory-object-and-entrance-beats.md"
+    ],
+    "04_action": [
+      "references/motivated-camera.md",
+      "references/closed-room-information-geometry-and-document-route.md",
+      "references/kung-fu-crowd-space-and-recognition.md",
+      "references/youth-ensemble-attention.md",
+      "references/ensemble-depth-and-held-reactions.md",
+      "references/titanic-access-lines-and-rising-water.md"
+    ],
+    "05_poetic": [
+      "references/composition-hierarchy.md",
+      "references/last-letter-encounter.md",
+      "references/king-of-comedy-reveal.md",
+      "references/threshold-waiting-and-shared-room.md",
+      "references/returning-road-craft-and-memory.md",
+      "references/grandmaster-action-memory.md"
+    ]
+  },
+  "experiments": {
+    "02_suspense": {
+      "reference": "parasite-space",
+      "frame": 12,
+      "plain": {
+        "same_candidates": false,
+        "mean_absolute_RGB_change": 41.559
+      },
+      "detail": {
+        "same_candidates": true,
+        "mean_absolute_RGB_change": 0.0
+      }
+    },
+    "03_ensemble": {
+      "reference": "ensemble-depth-and-held-reactions",
+      "frame": 12,
+      "plain": {
+        "same_candidates": false,
+        "mean_absolute_RGB_change": 32.204
+      },
+      "detail": {
+        "same_candidates": true,
+        "mean_absolute_RGB_change": 0.0
+      }
+    },
+    "05_poetic": {
+      "reference": "composition-hierarchy",
+      "frame": 18,
+      "plain": {
+        "same_candidates": false,
+        "mean_absolute_RGB_change": 41.276
+      },
+      "detail": {
+        "same_candidates": true,
+        "mean_absolute_RGB_change": 0.0
+      }
+    }
+  }
+}

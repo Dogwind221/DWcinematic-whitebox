@@ -1,0 +1,109 @@
+{
+  "title": "空位",
+  "status": "pass",
+  "shots": [
+    {
+      "id": "L01",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 3,
+        "expected_heads": 3,
+        "duration_s": 1.5
+      },
+      "image_statistics": [
+        {
+          "mean": 156.93,
+          "contrast": 44.47,
+          "clipped": 0.0001
+        },
+        {
+          "mean": 157.05,
+          "contrast": 44.47,
+          "clipped": 0.0001
+        },
+        {
+          "mean": 157.14,
+          "contrast": 44.36,
+          "clipped": 0.0001
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "seated",
+            "actor": "Waiter",
+            "frame": 18
+          },
+          "pass": true,
+          "measured": 1.0,
+          "visible_in_evidence": null
+        }
+      ],
+      "action_status": "pass"
+    },
+    {
+      "id": "L02",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 4,
+        "expected_heads": 4,
+        "duration_s": 1.5
+      },
+      "image_statistics": [
+        {
+          "mean": 161.5,
+          "contrast": 33.67,
+          "clipped": 0.0
+        },
+        {
+          "mean": 161.03,
+          "contrast": 34.31,
+          "clipped": 0.0
+        },
+        {
+          "mean": 160.71,
+          "contrast": 34.77,
+          "clipped": 0.0
+        },
+        {
+          "mean": 160.35,
+          "contrast": 35.28,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "Waiter",
+            "target": [
+              2,
+              -0.2,
+              1.35
+            ],
+            "frame": 30
+          },
+          "pass": true,
+          "measured": {
+            "target": [
+              2,
+              -0.2,
+              1.35
+            ],
+            "angular_error_deg": 0.09
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "action_status": "pass"
+    }
+  ],
+  "requires_visual_review": true,
+  "scope": "Geometry and sampled technical conditions only. Undeclared gestures are not tested."
+}

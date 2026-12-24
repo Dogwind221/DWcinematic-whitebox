@@ -1,16 +1,29 @@
 # 白模镜头导演 · DWcinematic-whitebox
 
-读取不同题材的剧本，以《繁花》的构图、人物光影与情绪节奏为默认方向，结合动作驱动运镜，指导 AI 在 Blender 中制作可编辑的白模剧情预演。
+读取不同题材的剧本，默认按剧本类型选择摄影预设，结合动作驱动运镜，指导 AI 在 Blender 中制作可编辑的白模剧情预演。
+
+## 同一剧本，两种拍法
+
+檐下，林先认出了余。余迟了一拍才回头。两个人谁也没再靠近。
+
+| 固定机位 | 三镜版 |
+|---|---|
+| ![固定机位](examples/under-eaves/control-26.png) | ![檐下停步](examples/under-eaves/skill-26.png) |
+| ![双人同框](examples/under-eaves/control-56.png) | ![回望](examples/under-eaves/skill-56.png) |
+
+[观看 5 秒并排视频](examples/under-eaves/comparison.mp4) · [查看两份分镜、工程和复现方法](examples/under-eaves/README.md) · [参考资料消融对照](examples/ablation/README.md)
+
+两版共用布景、角色和时间轴。左侧使用普通固定双人机位，右侧按《繁花》参考安排框景、侧光、回望切点和留白。技术检查只报告可测条件是否通过。视觉意见独立保留，尚无真人盲评结果。
 
 ## 能做什么
 
 已完成 110 项长电影拉片研习（含部分多分 P 条目），将摄影构图、人物调度、空间与视点、镜头衔接及情绪节拍提炼为可按剧本选择的规则。
 
 - 通读剧本、拆分场景与叙事节拍，推导角色、场景和道具清单。
-- 按剧情需要选用 15 位导演的代表镜头手法，说明适用条件、实现方式和失败条件；默认仍以《繁花》为主。
+- 按剧情需要选用 15 位导演的代表镜头手法，说明适用条件、实现方式和失败条件。可单独指定《繁花》。
 - 根据剧本语义选择风、重逢、告别、等待等意境手法，落实为角色、环境与相机的可播放变化；区分真实环境、比喻、否定和回忆。
 - 设计景别、前景框景、留白、镜面、回头揭示、动作调度与剪辑切点。
-- 本地镜头知识检索：按情绪、关系、空间、节奏、叙事信息从参考文档返回候选及证据，默认保留《繁花》摄影方向。
+- 本地镜头知识检索：按情绪、关系、空间、节奏、叙事信息检索索引，仅加载命中参考的正文。
 - 逐帧运镜解算：推进、横移、升降、圆弧环绕、变焦、跟拍、复合运动、滑动变焦及独立焦点转移；自检投影倍率、主体点入框、声明的静态障碍包围盒。
 - 协调相机、焦点和动作，设计选择性的慢动作、抽帧与声音提示。
 - 按关键帧、切点、动作连续性和剧情覆盖进行渲染检查。
@@ -20,9 +33,20 @@
 
 ## 白模执行与案例
 
-- 可移植 JSON 分镜、角色表演解算及 Blender 执行接口：[标准分镜执行及评分](references/storyboard-execution.md)。
+- 可移植 JSON 分镜、角色表演解算及 Blender 执行接口：[标准分镜执行及技术检查](references/storyboard-execution.md)。
 - [人物表演与调度](references/performance-and-blocking.md) 介绍眼神、走位、接触和反应节拍。
-- [五类原创白模案例](examples/README.md)：完整预演视频、可编辑工程、JSON 分镜、实际渲染与评分记录。agents/demo_cases.py 可生成五类初始测试场景。
+- [五类原创白模案例](examples/README.md)：完整预演视频、可编辑工程、JSON 分镜、实际渲染与技术检查记录。agents/demo_cases.py 可生成五类初始测试场景。
+
+## 固定回归与短剧导出
+
+[五段固定 JSON](agents/fixtures) 覆盖对话、悬疑、多人调度、追逐和独处。复制任一分镜即可修改。默认按题材选预设，也可填 "style": "fanhua"。参数和导出格式见[执行说明](references/storyboard-execution.md)。
+
+    python agents/shot_search.py --genre 悬疑 --query "两人在入口对峙" --limit 2
+    python agents/regression.py --output ./qa
+    python agents/regression.py --render --output ./qa-render
+    blender -b --factory-startup --python-exit-code 1 --python agents/blender_execute.py -- agents/fixtures/04_action.json ./video-input --mode conditioning
+
+快速回归逐帧检查穿模、出画、相机碰撞、视线与轴线。完整静帧回归需 Blender 和 Pillow，记录每次返工。导出模式在 conditioning 下按镜头保存首尾 RGB、16 位深度和 manifest.json。项目采用 [MIT 许可证](LICENSE)。
 
 ## 安装
 
@@ -89,7 +113,7 @@ git clone https://github.com/Dogwind221/DWcinematic-whitebox.git "$env:USERPROFI
 
 向支持此技能的代理提供剧本正文或可读取的文件，并输入：
 
-> 使用 $cinematic-whitebox，完整读取这份剧本，以《繁花》摄影风格为主，自动拆场、推导资产和分镜，制作白模剧情预演并渲染验收。
+> 使用 $cinematic-whitebox，完整读取这份剧本，按剧本类型选择摄影风格，自动拆场、推导资产和分镜，制作白模剧情预演并渲染验收。
 
 也可以只要求分镜设计，或指定其他摄影风格。资产清单和参考视频为可选输入。建议提供画幅、目标片长和输出目录；未提供时技能会记录工作假设。
 
@@ -113,7 +137,7 @@ git clone https://github.com/Dogwind221/DWcinematic-whitebox.git "$env:USERPROFI
 
 ## 来源与验证范围
 
-摄影风格来源：对《繁花》摄影艺术的研习，但独立实现。构图、光影与运镜方法由本项目自行归纳并重新实现，不复制该剧素材，与该剧制作方无关。
+《繁花》预设来自对该剧摄影艺术的研习。构图、光影与运镜方法由本项目自行归纳并重新实现，不复制该剧素材，与该剧制作方无关。
 
 各参考文档标注视频链接、时间段以及观察与工程推导的区别。110 项采用全时段抽样、重点补核及字幕或机器转写研习，具体缺失见各参考。仓库不分发原视频、音频、字幕或抽帧，不代表原作者背书。
 
@@ -121,4 +145,10 @@ git clone https://github.com/Dogwind221/DWcinematic-whitebox.git "$env:USERPROFI
 
 ## 维护安装目录
 
-仓库根目录是技能的维护源，供 DSH 和手动安装使用。修改技能文件后运行 `python scripts/sync_skill_layout.py` 更新 `skills/cinematic-whitebox/`；运行 `python scripts/sync_skill_layout.py --check` 检查两处内容一致。
+仓库根目录是技能的维护源，供 DSH 和手动安装使用。参考文档调整后先运行 `python agents/shot_search.py --reindex`。修改技能文件后运行 `python scripts/sync_skill_layout.py` 更新 `skills/cinematic-whitebox/`；运行 `python scripts/sync_skill_layout.py --check` 检查两处内容一致。
+
+每次修改后运行 `python -B -m unittest discover -s tests`。仓库工作流在推送和拉取请求时执行快速回归并保存 JSON 报告。
+
+### 检索消融
+
+以 5fddc88 的[十组查询和前五名顺序](tests/retrieval_baseline.json)为基线，包括五段剧本、雨夜重逢、群体对峙、否定表达、限时追逐和无匹配输入。移除入口逐片提示并改用索引后，10 组返回的文件及顺序均一致。进一步排除权重为 1 的正文辅助标签后，快递员追逐一组发生变化，因此保留辅助标签。此对比只衡量检索排序，无法证明不同代理的成片观感相同。

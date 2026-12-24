@@ -1,0 +1,111 @@
+{
+  "title": "最后一程",
+  "status": "pass",
+  "shots": [
+    {
+      "id": "A01",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 3,
+        "expected_heads": 3,
+        "duration_s": 1.333
+      },
+      "image_statistics": [
+        {
+          "mean": 192.58,
+          "contrast": 19.17,
+          "clipped": 0.0
+        },
+        {
+          "mean": 188.15,
+          "contrast": 28.17,
+          "clipped": 0.0
+        },
+        {
+          "mean": 165.98,
+          "contrast": 50.37,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "at_position",
+            "actor": "Runner",
+            "target": [
+              0.15,
+              0.25,
+              0
+            ],
+            "frame": 16
+          },
+          "pass": true,
+          "measured": 0.0,
+          "visible_in_evidence": null
+        }
+      ],
+      "action_status": "pass"
+    },
+    {
+      "id": "A02",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 10,
+        "expected_heads": 10,
+        "duration_s": 1.667
+      },
+      "image_statistics": [
+        {
+          "mean": 169.47,
+          "contrast": 48.03,
+          "clipped": 0.0001
+        },
+        {
+          "mean": 169.61,
+          "contrast": 48.55,
+          "clipped": 0.0001
+        },
+        {
+          "mean": 170.29,
+          "contrast": 48.55,
+          "clipped": 0.0001
+        },
+        {
+          "mean": 170.29,
+          "contrast": 48.55,
+          "clipped": 0.0001
+        },
+        {
+          "mean": 170.29,
+          "contrast": 48.56,
+          "clipped": 0.0001
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "hand_contact",
+            "actor": "Runner",
+            "hand": "R",
+            "other": "Keeper",
+            "other_hand": "L",
+            "frame": 33,
+            "tolerance": 0.1
+          },
+          "pass": true,
+          "measured": 0.0,
+          "visible_in_evidence": true
+        }
+      ],
+      "action_status": "pass"
+    }
+  ],
+  "requires_visual_review": true,
+  "scope": "Geometry and sampled technical conditions only. Undeclared gestures are not tested."
+}

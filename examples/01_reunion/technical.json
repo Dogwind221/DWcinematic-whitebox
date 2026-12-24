@@ -1,0 +1,105 @@
+{
+  "title": "檐下重逢",
+  "status": "pass",
+  "shots": [
+    {
+      "id": "R01",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 6,
+        "expected_heads": 6,
+        "duration_s": 1.5
+      },
+      "image_statistics": [
+        {
+          "mean": 151.72,
+          "contrast": 34.83,
+          "clipped": 0.0
+        },
+        {
+          "mean": 151.6,
+          "contrast": 34.72,
+          "clipped": 0.0
+        },
+        {
+          "mean": 151.55,
+          "contrast": 34.67,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "Lin",
+            "target": "Yu",
+            "frame": 18
+          },
+          "pass": true,
+          "measured": {
+            "target": "Yu",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "action_status": "pass"
+    },
+    {
+      "id": "R02",
+      "status": "pass",
+      "issues": [],
+      "geometry": [],
+      "recommendations": [],
+      "measurements": {
+        "visible_heads": 8,
+        "expected_heads": 8,
+        "duration_s": 1.5
+      },
+      "image_statistics": [
+        {
+          "mean": 150.49,
+          "contrast": 36.41,
+          "clipped": 0.0
+        },
+        {
+          "mean": 151.01,
+          "contrast": 36.45,
+          "clipped": 0.0
+        },
+        {
+          "mean": 151.32,
+          "contrast": 36.49,
+          "clipped": 0.0
+        },
+        {
+          "mean": 151.68,
+          "contrast": 36.51,
+          "clipped": 0.0
+        }
+      ],
+      "performance_checks": [
+        {
+          "check": {
+            "type": "attention",
+            "actor": "Yu",
+            "target": "Lin",
+            "frame": 30
+          },
+          "pass": true,
+          "measured": {
+            "target": "Lin",
+            "angular_error_deg": 0.0
+          },
+          "visible_in_evidence": null
+        }
+      ],
+      "action_status": "pass"
+    }
+  ],
+  "requires_visual_review": true,
+  "scope": "Geometry and sampled technical conditions only. Undeclared gestures are not tested."
+}

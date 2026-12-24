@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "title": "檐下重逢",
+  "script": "檐下，林从一侧走近，先认出余。余迟了一拍回望。两人停在原处，谁也没有进一步靠近。",
+  "fps": 18,
+  "resolution": [
+    1152,
+    486
+  ],
+  "actors": [
+    {
+      "id": "Lin",
+      "position": [
+        -1.91,
+        0,
+        0
+      ],
+      "yaw": 105,
+      "gray": 0.095,
+      "path": [
+        {
+          "frame": 1,
+          "position": [
+            -1.91,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 24,
+          "position": [
+            -0.94,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 90,
+          "position": [
+            -0.94,
+            0,
+            0
+          ]
+        }
+      ],
+      "facing": [
+        {
+          "frame": 1,
+          "yaw": 108
+        },
+        {
+          "frame": 28,
+          "yaw": 87
+        }
+      ],
+      "attention": [
+        {
+          "start": 1,
+          "end": 13,
+          "target": [
+            1,
+            -2.6,
+            1.23
+          ]
+        },
+        {
+          "start": 14,
+          "end": 90,
+          "target": "Yu",
+          "turn_frames": 9
+        }
+      ],
+      "blinks": [
+        12,
+        63
+      ],
+      "height": 1.82
+    },
+    {
+      "id": "Yu",
+      "position": [
+        1.12,
+        0.48,
+        0
+      ],
+      "yaw": -162,
+      "gray": 0.54,
+      "attention": [
+        {
+          "start": 1,
+          "end": 43,
+          "target": [
+            1.85,
+            -3,
+            1.46
+          ]
+        },
+        {
+          "start": 44,
+          "end": 90,
+          "target": "Lin",
+          "turn_frames": 12
+        }
+      ],
+      "posture": [
+        {
+          "frame": 1,
+          "breath": 0.52
+        },
+        {
+          "frame": 58,
+          "breath": 0.22
+        }
+      ],
+      "blinks": [
+        44,
+        72
+      ],
+      "height": 1.67,
+      "facing": [
+        {
+          "frame": 1,
+          "yaw": -164
+        },
+        {
+          "frame": 46,
+          "yaw": -164
+        },
+        {
+          "frame": 64,
+          "yaw": -128
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "B1",
+      "start": 1,
+      "end": 90,
+      "loc": [
+        [
+          0,
+          -6.35,
+          1.55
+        ],
+        [
+          0,
+          -6.35,
+          1.55
+        ]
+      ],
+      "aim": [
+        [
+          0,
+          0.2,
+          1.33
+        ],
+        [
+          0,
+          0.2,
+          1.33
+        ]
+      ],
+      "lens": 40,
+      "subjects": [
+        "Lin",
+        "Yu"
+      ],
+      "axis": [
+        "Lin",
+        "Yu"
+      ],
+      "intent": "固定双人全景",
+      "checks": [
+        {
+          "type": "attention",
+          "actor": "Yu",
+          "target": "Lin",
+          "frame": 90
+        }
+      ]
+    }
+  ],
+  "assets": [],
+  "props": [],
+  "ambient": 0.44,
+  "lights": [
+    {
+      "id": "front",
+      "position": [
+        0,
+        -4.6,
+        3.6
+      ],
+      "target": [
+        0,
+        0.26,
+        1.28
+      ],
+      "energy": 680,
+      "size": 4.8,
+      "color": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "bounce",
+      "position": [
+        1,
+        2.9,
+        2.82
+      ],
+      "target": [
+        0,
+        0,
+        1
+      ],
+      "energy": 330,
+      "size": 3,
+      "color": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "render_samples": 18,
+  "style": "neutral"
+}

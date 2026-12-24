@@ -136,6 +136,46 @@
         "prop_positions": {}
       },
       {
+        "frame": 16,
+        "image": "stills/S01_0016.png",
+        "people": {
+          "Xu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.423,
+                0.622
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.379,
+                0.281
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.472,
+                0.253
+              ],
+              "inside": true
+            },
+            "attention": "Gate",
+            "sit": 0.0,
+            "origin": [
+              -0.6499999761581421,
+              0.10000000149011612,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
         "frame": 18,
         "image": "stills/S01_0018.png",
         "people": {
@@ -365,6 +405,79 @@
             "origin": [
               0.8038461208343506,
               0.942307710647583,
+              0.0
+            ]
+          }
+        },
+        "prop_positions": {}
+      },
+      {
+        "frame": 30,
+        "image": "stills/S02_0030.png",
+        "people": {
+          "Xu": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.191,
+                0.607
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.181,
+                0.211
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.209,
+                0.157
+              ],
+              "inside": true
+            },
+            "attention": "Gate",
+            "sit": 0.0,
+            "origin": [
+              -0.6499999761581421,
+              0.10000000149011612,
+              0.0
+            ]
+          },
+          "Gate": {
+            "head": {
+              "visible": true,
+              "screen": [
+                0.561,
+                0.602
+              ],
+              "inside": true
+            },
+            "L": {
+              "visible": true,
+              "screen": [
+                0.607,
+                0.235
+              ],
+              "inside": true
+            },
+            "R": {
+              "visible": true,
+              "screen": [
+                0.518,
+                0.267
+              ],
+              "inside": true
+            },
+            "attention": "Xu",
+            "sit": 0.0,
+            "origin": [
+              0.699999988079071,
+              0.8500000238418579,
               0.0
             ]
           }
