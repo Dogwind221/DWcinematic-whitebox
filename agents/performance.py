@@ -5,6 +5,7 @@ A single actor pose includes explicit feet, knees, hips, shoulders, elbows,
 hands, neck, head, eyes and gaze so the renderer and QA share one source.
 """
 import math
+from acting import gait, gesture_point, gesture_weight, reaction
 from camera_motion import vec, Vector, path_at, mix, ease_apply
 
 UP = Vector((0,0,1))
@@ -77,13 +78,42 @@ def pose(actor, actors, frame, fps):
     sit=max(0.,min(1.,scalar_track(actor.get('posture'),frame,'sit',0)))
     lean=scalar_track(actor.get('posture'),frame,'lean',0)
     breathing=scalar_track(actor.get('posture'),frame,'breath',1)
-    breath=.008*h*breathing*math.sin(2*math.pi*frame/fps*.28)
+    shift,anticipate,lift_shoulder,pitch,_,resp=effects=reaction(actor,frame)
+    phase_time=frame/fps+actor.get('time_offset',0.)
+    breath=.008*h*breathing*resp*math.sin(2*math.pi*phase_time*.28)
+    natural=actor.get('performance')=='natural'
+    gait_state=gait(actor,frame,h,origin,forward,right,UP,sit,scalar_track) if natural else None
     phase=2*math.pi*frame/fps*1.4
     stride=min(h*.16,speed*.16)*(1-sit)
     bob=abs(math.sin(phase))*stride*.10
     hip=origin+UP*(h*(.53-.18*sit)+bob)
     chest=hip+UP*(h*.235+breath)+forward*(lean*h*.12)
-    neck=chest+UP*(h*.09)
+    torso=forward
+    shoulder_axis=right
+    if natural:
+        delay=scalar_track(actor.get('facing'),frame-fps*.14,'yaw',actor.get('yaw',0))
+        lag=math.radians(delay)-yaw
+        rhythm=phase_time*1.91+actor.get('phase',0)
+        weight=math.sin(rhythm)*.42
+        lead=0.
+        lift=0.
+        if gait_state:
+            feet,weight,lead,lift=gait_state
+        weight+=scalar_track(actor.get('posture'),frame,'weight',0)
+        twist=.42*lag+lead*.45+.024*math.cos(rhythm)
+        torso=forward*math.cos(twist)+right*math.sin(twist)
+        shoulder_axis=right*math.cos(twist)-forward*math.sin(twist)+UP*(weight*.045)
+        hip=origin+right*(h*.024*weight)+UP*(h*(.514-.164*sit+.009*lift))
+        if gait_state:
+            ceiling=[]
+            for sign,foot in feet.items():
+                dx=hip+right*(sign*h*.069)-foot
+                ceiling.append(foot[2]+math.sqrt(max(0.,(.499*h)**2-dx[0]**2-dx[1]**2)))
+            hip=hip-UP*max(0,hip[2]-min(ceiling))
+        chest=hip+UP*(h*.245+breath*.57)+torso*(lean*h*.12+min(speed,1.5)*.023)-right*(h*.012*weight)
+    hip=hip+right*(shift*h)
+    chest=chest+right*(shift*h*.64)+torso*(anticipate*h)+UP*(lift_shoulder*h*.48)
+    neck=chest+UP*(h*.09)+torso*(anticipate*h*.42)
     head=neck+UP*(h*.07)
     event=active_event(actor.get('attention'),frame)
     target=target_point(event['target'],actors,frame) if event else head+forward*2
@@ -95,39 +125,71 @@ def pose(actor, actors, frame, fps):
     else:
         earlier=[e for e in actor.get('attention',[]) if event and e['end']<event['start']]
         initial=norm(target_point(earlier[-1]['target'],actors,frame)-head,forward) if earlier else forward
-    look=norm(mix(initial,desired,t),forward)
+    if event and event.get('turn_frames')==0: t=1.
+    if natural and event:
+        # Rotate along the shortest arc even when the gaze reverses.
+        theta=math.atan2(initial[0],initial[1])
+        delta=(math.atan2(desired[0],desired[1])-theta+math.pi)%(2*math.pi)-math.pi
+        theta+=delta*t
+        look=norm(Vector((math.sin(theta),math.cos(theta),mix(initial[2],desired[2],t))),forward)
+    else:
+        look=norm(mix(initial,desired,t),forward)
     # Limit head rotation relative to body and allow eyes an additional offset.
     lateral=look.dot(right)
     frontal=look.dot(forward)
     angle=max(-1.45,min(1.45,math.atan2(lateral,frontal)))
     head_forward=norm(forward*math.cos(angle)+right*math.sin(angle)+UP*max(-.55,min(.55,look[2])),forward)
+    if pitch:
+        head_forward=norm(head_forward-UP*pitch,forward)
+        head=head+torso*(pitch*h*.038)
     head_right=norm(head_forward.cross(UP),right)
-    eye_forward=norm(mix(head_forward,desired,.60),head_forward)
+    eye_weight=.60
+    if natural and event and event.get('lead_eyes'):
+        # Ease the eye target in first. The head and shoulders catch up on separate clocks.
+        eye_weight*=ease_apply('inout',min(1.,(frame-event['start'])/max(1,fps*.105)))
+    eye_forward=norm(mix(head_forward,desired,eye_weight),head_forward)
     blink=1.0
     for blink_frame in actor.get('blinks',[]):
         blink=min(blink,max(.12,min(1.,abs(frame-blink_frame)/max(1.,fps*.08))))
-    p={'origin':origin,'hip':hip,'chest':chest,'neck':neck,'head':head,
-       'body_forward':forward,'head_forward':head_forward,'eye_forward':eye_forward,
+    p={'expression':effects,'origin':origin,'hip':hip,'chest':chest,'neck':neck,'head':head,
+       'body_forward':forward,'torso_forward':torso,'head_forward':head_forward,'eye_forward':eye_forward,
        'head_right':head_right,'blink':blink,'sit':sit,'attention':event['target'] if event else None}
     for side,sign in [('L',-1),('R',1)]:
-        shoulder=chest+right*(sign*h*.135)
+        shoulder=chest+shoulder_axis*(sign*h*.135)+UP*(lift_shoulder*h*.52)
         p['shoulder_'+side]=shoulder
         swing=math.sin(phase)*stride*sign*.6
         hand=shoulder-UP*(h*.31)+forward*swing+right*(sign*h*.025)
+        if natural:
+            swing=-lead*sign*.36 if gait_state else math.sin(rhythm+.38*sign)*.012
+            hand=shoulder-UP*(h*.325)+torso*(swing+.038)+right*(sign*h*.018)
         if sit:
             hand=mix(hand,hip+forward*h*.24+right*(sign*h*.11)+UP*h*.04,sit)
+        gesture=active_event(actor.get('gestures',{}).get(side),frame)
+        if gesture:
+            hand=gesture_point(gesture,frame,shoulder,hand,torso,right,UP,h,sign)
         event=active_event(actor.get('hands',{}).get(side),frame)
         if event:
             hold=vec(event['target'])
             w=ease_apply('inout', min(1.,(frame-event['start'])/max(1,event.get('blend',fps*.25))))
             if event.get('release',False):
-                w=min(w,ease_apply('inout',(event['end']-frame)/max(1,event.get('blend',fps*.25))))
+                w=min(w,ease_apply('inout',(event['end']-frame)/max(1,event.get('withdraw',event.get('blend',fps*.25)))))
             hand=mix(hand,hold,w)
-        elbow,hand=bend_joint(shoulder,hand,h*.176,h*.176,forward*(-1)+right*sign*.25)
+            if 'grip' in event: p['grip_'+side]=event['grip']*w
+        hint=forward*(-1)+right*sign*.25
+        if natural:
+            hint=hint-UP*.42
+        if gesture and not event:
+            w=gesture_weight(gesture,frame)
+            hint=mix(hint,UP*(-1.4)+right*sign*.65+torso*.28,w)
+            p['palm_'+side]=(gesture['kind'],w)
+        elbow,hand=bend_joint(shoulder,hand,h*.176,h*.176,hint)
         p['elbow_'+side],p['hand_'+side]=elbow,hand
         hip_side=hip+right*(sign*h*.075)
         lift=max(0.,math.cos(phase+sign*math.pi/2))*stride*.45
         foot=origin+right*(sign*h*.08)+forward*(math.sin(phase)*stride*sign+sit*h*.23)+UP*(.055+lift)
+        if natural and not sit:
+            hip_side=hip+right*(sign*h*.069)
+            foot=feet[sign] if gait_state else origin+right*(sign*h*.069)+UP*(h*.031)
         knee,foot=bend_joint(hip_side,foot,h*.25,h*.25,forward)
         p['hip_'+side],p['knee_'+side],p['foot_'+side]=hip_side,knee,foot
     return p

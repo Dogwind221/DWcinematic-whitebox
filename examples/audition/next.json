@@ -1,0 +1,26 @@
+{
+  "layout": "street",
+  "style": "fanhua",
+  "title": "街角的停顿 · 下一个场次",
+  "cast": [
+    "苏宁",
+    "何澈"
+  ],
+  "beats": [
+    {
+      "actor": "苏宁",
+      "source": "街口，两人仍隔着两步。",
+      "action": "hold",
+      "framing": "group",
+      "seconds": 1.2
+    },
+    {
+      "actor": "苏宁",
+      "source": "苏宁松了一口气。",
+      "action": "hold",
+      "reaction": "release",
+      "framing": "close",
+      "seconds": 1.6
+    }
+  ]
+}

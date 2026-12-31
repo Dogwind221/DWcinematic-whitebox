@@ -1,0 +1,41 @@
+{
+  "title": "末班之前",
+  "layout": "platform",
+  "cast": [
+    "林岑",
+    "顾川"
+  ],
+  "objective": "辨认旧识后，确认对方是否也认出了自己。",
+  "obstacle": "对方没有立刻回应。",
+  "subtext": "两人仍然保持距离，原因留给观众判断。",
+  "beats": [
+    {
+      "source": "夜班站台，林岑从左边走近，认出多年未见的顾川。",
+      "actor": "林岑",
+      "target": "顾川",
+      "action": "notice",
+      "approach": true,
+      "framing": "wide",
+      "intent": "先看清来路和两人的间距。",
+      "reveal": "由林岑停步引出顾川的反应。"
+    },
+    {
+      "source": "顾川迟了一拍才回头。",
+      "actor": "顾川",
+      "target": "林岑",
+      "action": "turn",
+      "delay": 0.34,
+      "framing": "close",
+      "intent": "把半拍犹豫留在顾川脸上。",
+      "reveal": "先看到原来的朝向，再读出回望。"
+    },
+    {
+      "source": "两人隔着两步，谁也没有靠近。",
+      "actor": "林岑",
+      "action": "hold",
+      "framing": "group",
+      "intent": "回到两人之间的空隙。",
+      "reveal": "双方都认出对方以后，距离仍未缩短。"
+    }
+  ]
+}

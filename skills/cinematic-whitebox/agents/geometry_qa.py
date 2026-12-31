@@ -4,7 +4,7 @@ import json
 import math
 from itertools import combinations
 from pathlib import Path
-from camera_motion import basis, camera_at, check_collisions, _segment_box
+from camera_motion import basis, camera_at, check_collisions, _segment_box, vec
 from performance import state_at, target_point, active_event
 from storyboard import load
 
@@ -61,7 +61,15 @@ def inspect(plan):
         for frame in range(shot['start'], shot['end']+1):
             position, aim, lens = camera_at(shot, frame)
             camera_axes = basis(position, aim)
+            if 'include_point' in shot and not in_frame(vec(shot['include_point']),position,
+                    camera_axes,lens,aspect,shot.get('safe_margin',0)):
+                record('out_of_frame','include_point',frame)
             poses, _ = state_at(plan, frame)
+            for check in shot.get('checks',[]):
+                if check['type']=='gesture' and frame==check['frame']:
+                    hand='hand_'+check['hand']
+                    if not in_frame(poses[check['actor']][hand],position,camera_axes,lens,aspect,.075):
+                        record('out_of_frame',check['actor']+'.'+hand,frame)
             for name in shot['subjects']:
                 pose = poses[name]
                 for part in shot.get('framing_points', ['head']):

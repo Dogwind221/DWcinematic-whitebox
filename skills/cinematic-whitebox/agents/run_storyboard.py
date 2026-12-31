@@ -67,11 +67,14 @@ def main():
     parser.add_argument('--blender',default='blender')
     parser.add_argument('--ffmpeg',default='ffmpeg')
     parser.add_argument('--revisions',type=int,default=2)
+    parser.add_argument('--stills-only', action='store_true', help='Review poses without rendering a movie')
     parser.add_argument('--threads',type=int,default=8)
     parser.add_argument('--engine',default='CYCLES',choices=['CYCLES','BLENDER_EEVEE'])
     args=parser.parse_args()
     if not 0<=args.revisions<=8: parser.error('revisions must be 0–8')
-    run(args.storyboard.resolve(),args.output.resolve(),args.blender,args.ffmpeg,args.revisions,args.engine,args.threads)
+    result=run(args.storyboard.resolve(),args.output.resolve(),args.blender,args.ffmpeg,args.revisions,
+               args.engine,args.threads,stills_only=args.stills_only)
+    raise SystemExit(int(result['status']!='pass'))
 
 if __name__=='__main__':
     main()

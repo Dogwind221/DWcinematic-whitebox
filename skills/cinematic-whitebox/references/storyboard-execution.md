@@ -1,6 +1,10 @@
 # 标准化分镜执行及技术检查
 
+新稿的 quality、performance、gestures 与手势峰值图见[轻量预演](lightweight-previs.md)。
+
 ## JSON v1 数据合同
+
+单场生成、换摄影及锁定规则见[导演与摄影执行](director-execution.md)。静态资产支持 shape 为 box、cylinder、sphere、shade，材质可选 iron、brass、slate、milkglass、opal。区域灯 color 和 practical_color 为 0–1 线性 RGB。镜头 include_point 为额外检查的世界坐标。
 
 Codex、DSH、Claude Code 均先完成剧本语义解析，将结果转换为相同 UTF-8 JSON。agents/storyboard.py 用标准库校验，agents/blender_execute.py 读取并生成独立 .blend、摄影机、灯光、角色和道具关键帧。世界坐标米、Z 向上、输出帧从 1 开始。每个 shot 的 start/end 都含端点，相邻段严格连续。shot.id 只使用英文字母、数字、下划线或连字符，供文件命名。
 

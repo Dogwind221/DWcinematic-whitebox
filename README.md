@@ -1,5 +1,7 @@
 # 白模镜头导演 · DWcinematic-whitebox
 
+默认交付无声白模，不生成配音和口型动画。台词供导演判断节奏与潜台词，自动生成的中英文提示词只写可见动作、机位和时序。人工提示词保留原文，交付前另行检查。
+
 读取不同题材的剧本，默认按剧本类型选择摄影预设，结合动作驱动运镜，指导 AI 在 Blender 中制作可编辑的白模剧情预演。
 
 ## 同一剧本，两种拍法
@@ -32,6 +34,27 @@
 这是供 AI 编程代理读取的技能指令（SKILL.md 格式），不是 Blender 插件或独立的一键生成程序。实际制作需要可执行 Blender 操作的环境；可搭配 Blender MCP。已在 DeepSeek Harness（DSH）中以 skill 形式验证可用，见下方安装说明。不同剧本的完成度仍须通过实际渲染验证。
 
 ## 白模执行与案例
+
+[导演联动示例](examples/direction/street.txt) · [摄影方法对照、整场选镜、动作承接与 AI 素材包](references/shot-workflow.md) · [两场接戏测试剧本](examples/audition)
+
+    python agents/director.py examples/audition/street.txt take --brief examples/audition/street.json
+    python agents/audition.py take/storyboard.json selected --limit 3
+
+只需几何筛选时加 --geometry-only。候选是技术建议，画面取舍需要复查。先读工作流文档再输出所需的参考包。
+
+面向 AI 视频的[轻量预演](references/lightweight-previs.md)默认先保留动作轮廓和空间关系。新分镜按设备资源选择 draft 或 reference。可用 --stills-only 仅检查关键帧，conditioning 也能导出手势峰值和对应深度图。[六份短剧本](examples/lightweight)可直接用于复测。
+
+### 从单场剧本生成分镜
+
+在仓库根目录运行以下命令，先做站台场景，再保持演员与剪辑不动，切换为中性摄影。
+
+    python agents/director.py examples/director/platform.txt takes/platform --brief examples/director/platform.brief.json
+    python agents/director.py takes/platform/storyboard.json takes/neutral --mode recompose --style neutral
+    python agents/run_storyboard.py takes/platform/storyboard.json renders/platform
+
+[导演与摄影用法](references/director-execution.md) · [三份原创剧本和导演说明](examples/director)
+
+支持一至三人的单场初稿、十种基础布局、31 种可组合构件和七套摄影预设。导演语义判断由 Agent 完成，省略 brief 时使用本地规则。已有分镜默认保留，换摄影可先看差异并锁定需要保留的参数。长剧本先拆场。
 
 - 可移植 JSON 分镜、角色表演解算及 Blender 执行接口：[标准分镜执行及技术检查](references/storyboard-execution.md)。
 - [人物表演与调度](references/performance-and-blocking.md) 介绍眼神、走位、接触和反应节拍。

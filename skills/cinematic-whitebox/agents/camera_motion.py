@@ -170,6 +170,10 @@ def _sample(sub, frame):
         raise ValueError('Focal length must be positive')
     move = sub.get('move')
     if not move:
+        if 'timing' in sub:
+            timing = sub['timing']
+            lo, hi = timing['move_start'], timing['move_end']
+            u = min(1.,max(0.,(frame-lo)/(hi-lo))) if hi > lo else 0.
         t = ease_apply('inout', u)
         return mix(p0, p1, t), mix(a0, a1, t), lens0, 0.
     kind = move.get('type', 'static')

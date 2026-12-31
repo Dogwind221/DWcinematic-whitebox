@@ -3,6 +3,8 @@ import json
 import math
 import re
 from styles import resolve
+from acting import GESTURES, REACTIONS
+from resource_monitor import TIERS
 from pathlib import Path
 
 VERSION=1
@@ -36,6 +38,7 @@ def validate(plan):
     require(all(isinstance(plan.get(k, ''), str) for k in ('genre', 'style', 'script')), 'Expected text for genre/style/script')
     require(bool(plan.get('lights')), 'At least one declared light required')
     require(bool(plan.get('shots')), 'At least one shot required')
+    require('quality' not in plan or plan['quality'] in TIERS,'Invalid quality tier')
     plan = resolve(plan)
     near, far = plan.get('depth_range', [.1, 15.])
     require(0 < near < far and math.isfinite(far), 'Expected finite increasing depth range')
@@ -47,7 +50,9 @@ def validate(plan):
     shots=plan['shots']
     ids=set()
     current=1
+    from rhythm import check as check_timing
     for shot in shots:
+        check_timing(shot)
         safe_id(shot['id'])
         require(shot['id'] not in ids,'Duplicate shot ID')
         ids.add(shot['id'])
@@ -80,6 +85,25 @@ def validate(plan):
                 target=event[field]
                 if isinstance(target,str): require(target in names,'Unknown gaze actor')
                 else: xyz(target,'gaze')
+        require(math.isfinite(actor.get('time_offset',0)), 'Invalid actor clock')
+        require(actor.get('performance','legacy') in ('natural','legacy'),'Unknown performance')
+        last=0
+        for e in actor.get('reactions',[]):
+            interval(e,1,end,'reaction')
+            require(e['kind'] in REACTIONS and e['start']>last and e['end']-e['start']>=2
+                    and 0<e.get('amount',1)<=1.5,'Invalid or overlapping reaction')
+            last=e['end']
+        for side,events in actor.get('gestures',{}).items():
+            require(side in ('L','R'),'Gesture hand must be L or R')
+            last=0
+            for event in events:
+                interval(event,1,end,'gesture')
+                require(event['kind'] in GESTURES and event['start']>last and event['end']-event['start']>=2,
+                        'Invalid or overlapping gesture')
+                if 'hold_until' in event:
+                    require(type(event.get('peak')) is int and type(event['hold_until']) is int and
+                            event['start']<event['peak']<=event['hold_until']<event['end'],'Invalid held gesture')
+                last=event['end']
         for side,events in actor.get('hands',{}).items():
             require(side in ('L','R'),'Hand must be L or R')
             for event in events:
@@ -90,6 +114,7 @@ def validate(plan):
     all_ids=[a['id'] for a in actors+assets+props]
     require(len(set(all_ids))==len(all_ids),'Actor/asset/prop IDs must be unique')
     for item in assets+props:
+        require(item.get('shape','box') in ('box','cylinder','sphere','shade'),'Unknown asset shape')
         xyz(item['position'],'asset position')
         xyz(item['size'],'asset size')
         require(min(item['size'])>0,'Asset size must be positive')
@@ -102,7 +127,13 @@ def validate(plan):
             frames=set(range(event['start'],event['end']+1))
             require(not frames & seen,'Conflicting prop owners')
             seen.update(frames)
+    if 'practical_color' in plan:
+        xyz(plan['practical_color'],'practical color')
+        require(0<=min(plan['practical_color'])<=max(plan['practical_color'])<=1,'Invalid practical color')
     for light in plan.get('lights',[]):
+        if 'color' in light:
+            xyz(light['color'],'light color')
+            require(0<=min(light['color'])<=max(light['color'])<=1,'Invalid light color')
         xyz(light['position'],'light position')
         xyz(light['target'],'light target')
         require(light['energy']>=0 and light.get('size',3)>0,'Invalid light')
@@ -110,6 +141,7 @@ def validate(plan):
         require(set(shot['subjects'])<=names,'Unknown shot actor')
         require(isinstance(shot.get('axis_reset', False), bool), 'Invalid axis_reset')
         require(len(set(shot['subjects'])) == len(shot['subjects']), 'Duplicate shot subjects')
+        if 'include_point' in shot: xyz(shot['include_point'],'framing target')
         if 'axis' in shot:
             pair = shot['axis']
             require(isinstance(pair, list) and len(pair) == 2 and len(set(pair)) == 2 and set(pair) <= names, 'Invalid axis')
@@ -121,7 +153,10 @@ def validate(plan):
         for check in shot.get('checks',[]):
             require(shot['start']<=check['frame']<=shot['end'],'Check frame outside shot')
             require(check['actor'] in names,'Check references unknown actor')
-            require(check['type'] in ('attention','hand_contact','seated','at_position'),'Unknown check type')
+            require(check['type'] in ('attention','hand_contact','seated','at_position','gesture'),'Unknown check type')
+            if check['type']=='gesture':
+                require(check['hand'] in ('L','R') and check['kind'] in GESTURES and check['actor'] in shot['subjects'],
+                        'Gesture requires visible actor, hand and known kind')
             if check['type']=='hand_contact':
                 require(check['other'] in names and check['hand'] in ('L','R') and check['other_hand'] in ('L','R'),'Invalid hand contact check')
             if check['type']=='attention':

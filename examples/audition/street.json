@@ -1,0 +1,45 @@
+{
+  "layout": "street",
+  "title": "街角的停顿",
+  "cast": [
+    "苏宁",
+    "何澈"
+  ],
+  "beats": [
+    {
+      "source": "夜晚街口，苏宁走近，认出多年未见的何澈。",
+      "actor": "苏宁",
+      "action": "notice",
+      "approach": true,
+      "target": "何澈",
+      "framing": "wide",
+      "seconds": 2
+    },
+    {
+      "source": "何澈迟了一拍才回头。",
+      "actor": "何澈",
+      "action": "turn",
+      "reaction": "hesitate",
+      "target": "苏宁",
+      "seconds": 1.6
+    },
+    {
+      "source": "苏宁抬手示意停下，何澈绷紧肩膀。",
+      "actor": "苏宁",
+      "action": "hold",
+      "gesture": "stop",
+      "listener": "何澈",
+      "reaction": "tense",
+      "framing": "group",
+      "seconds": 1.8
+    },
+    {
+      "source": "何澈点头，两人仍隔着两步。",
+      "actor": "何澈",
+      "action": "hold",
+      "reaction": "nod",
+      "framing": "close",
+      "seconds": 1.4
+    }
+  ]
+}

@@ -54,7 +54,7 @@ FACETS = {
 BASELINE = ('fanhua-case.md', 'fanhua-dongkente.md')
 # The full source note remains addressable through composition-hierarchy.
 ARCHIVED = {'composition-elements.md'}
-METADATA = ARCHIVED | {'film-study-routing.md', 'film-study-source-index.md', 'mood-source-index.md', 'performance-and-blocking.md', 'storyboard-execution.md'}
+METADATA = ARCHIVED | {'shot-workflow.md', 'lightweight-previs.md', 'director-execution.md', 'film-study-routing.md', 'film-study-source-index.md', 'mood-source-index.md', 'performance-and-blocking.md', 'storyboard-execution.md'}
 GENERAL = {'mood-routing.md', 'director-routing.md', 'camera-movement-design.md',
            'story-to-camera.md', 'cinematography-intent.md', 'composition-elements.md',
            'composition-hierarchy.md', 'motivated-camera.md', 'film-aesthetics-series.md'}

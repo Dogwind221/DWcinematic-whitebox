@@ -52,6 +52,25 @@ def evaluate(plan,evidence,folder):
         # performance as incomplete evidence rather than claiming expression quality.
         checks=shot.get('checks',[])
         results=[]
+        contact=shot.get('contact')
+        if contact:
+            start,end=contact['start'],contact['end']
+            targets=contact['targets']
+            worst=0.
+            for f in range(start,end+1):
+                poses,_=state_at(plan,f)
+                for t in targets:
+                    worst=max(worst,math.dist(poses[t['actor']]['hand_'+t['hand']],t['point']))
+            readable=True
+            for f in (start,(start+end)//2,end):
+                sample=next(v for v in samples if v['frame']==f)
+                hands=[sample['people'][t['actor']][t['hand']] for t in targets]
+                readable &= all(h['inside'] for h in hands)
+                if contact['kind']=='handoff':
+                    readable &= any(h['visible'] for h in hands)
+            results.append({'check':{'type':contact['kind'],'frame':start,'end':end},
+                            'pass':worst<=.045 and readable,'measured':round(worst,5),
+                            'visible_in_evidence':readable if contact['kind']=='handoff' else None})
         actors={a['id']:a for a in plan['actors']}
         for check in checks:
             frame=check['frame']
@@ -73,6 +92,11 @@ def evaluate(plan,evidence,folder):
                                     'actors':[check['actor'],check['other']],
                                     'sides':[check['hand'],check['other_hand']],
                                     'target':list((p+q)*.5),'gap':value,'allow_step':check.get('allow_step',False)})
+            elif kind=='gesture':
+                pose=poses[check['actor']]
+                key='palm_'+check['hand']
+                value=pose.get(key,('',0.))
+                success=value[0]==check['kind'] and value[1]>.8
             elif kind=='seated':
                 value=poses[check['actor']]['sit']
                 success=value>=.95
@@ -84,6 +108,10 @@ def evaluate(plan,evidence,folder):
                 raise ValueError('Unknown performance check '+kind)
             sample=next((v for v in samples if v['frame']==frame),None)
             evidence_visible=None
+            if kind=='gesture':
+                hand=sample['people'][check['actor']][check['hand']]
+                evidence_visible=hand['inside'] and hand['visible']
+                if not evidence_visible: issues.append('Gesture hand is not readable at the peak')
             if sample and kind=='hand_contact' and check['actor'] in sample['people'] and check['other'] in sample['people']:
                 hand_a=sample['people'][check['actor']][check['hand']]
                 hand_b=sample['people'][check['other']][check['other_hand']]
@@ -137,6 +165,9 @@ def revise(plan,report):
     for item in report['shots']:
         for rec in item['recommendations']:
             action=rec['type']
+            locks=set(revised.get('locks',[])) | set(shots.get(rec.get('shot',item.get('id')),{}).get('locks',[]))
+            if action=='widen' and locks & {'lens','motion','camera'}: continue
+            if action in ('contrast','exposure') and 'lights' in locks: continue
             if action=='widen':
                 shots[rec['shot']]['lens']=max(18,round(shots[rec['shot']]['lens']*rec['factor'],2))
                 # Zoom increments scale with base focal length to preserve the
